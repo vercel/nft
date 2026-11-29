@@ -478,7 +478,10 @@ const visitors: Record<
       const keyValue = prop.computed
         ? await walk(prop.key)
         : prop.key && { value: prop.key.name || prop.key.value };
-      if (!keyValue || 'test' in keyValue) return;
+      if (!keyValue || 'test' in keyValue) {
+        if (prop.computed) continue;
+        return;
+      }
       const value = await walk(prop.value);
       if (!value || 'test' in value) return;
       //@ts-ignore

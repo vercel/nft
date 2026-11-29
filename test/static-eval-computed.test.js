@@ -16,5 +16,12 @@ it.each([
   "({ [unknown ? 'a' : 'b']: './dep.js' })",
 ])('does not invent a key for %s', async (expression) => {
   const ast = parseExpressionAt(expression, 0, { ecmaVersion: 2020 });
-  await expect(evaluate(ast)).resolves.toBeUndefined();
+  await expect(evaluate(ast)).resolves.toEqual({ value: {} });
+});
+
+it('keeps static keys next to an unknown computed key', async () => {
+  const ast = parseExpressionAt("({ [unknown]: true, file: './dep.js' })", 0, {
+    ecmaVersion: 2020,
+  });
+  await expect(evaluate(ast)).resolves.toEqual({ value: { file: './dep.js' } });
 });
