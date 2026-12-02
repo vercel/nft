@@ -1,0 +1,29 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "agentGuidance": false,
+  "tasks": {
+    "build": {
+      "outputs": ["out/**"],
+      "tags": ["ci"]
+    },
+    "prettier-check": {
+      "tags": ["ci"]
+    },
+    "test:node-20": {
+      "cache": false,
+      "tags": ["ci"]
+    },
+    "test:node-22": {
+      "cache": false,
+      "tags": ["ci"]
+    },
+    "test:node-24": {
+      "cache": false,
+      "tags": ["ci"]
+    },
+    "test:node-26": {
+      "cache": false,
+      "tags": ["ci"]
+    }
+  }
+}
