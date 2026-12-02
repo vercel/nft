@@ -10,20 +10,24 @@
       "tags": ["ci"]
     },
     "test:node-20": {
+      "dependsOn": ["build"],
       "cache": false,
-      "tags": ["ci"]
+      "tags": ["ci", "ci:os:ubuntu"]
     },
     "test:node-22": {
+      "dependsOn": ["build"],
       "cache": false,
-      "tags": ["ci"]
+      "tags": ["ci", "ci:os:ubuntu"]
     },
     "test:node-24": {
+      "dependsOn": ["build"],
       "cache": false,
-      "tags": ["ci"]
+      "tags": ["ci", "ci:os:ubuntu"]
     },
     "test:node-26": {
+      "dependsOn": ["build"],
       "cache": false,
-      "tags": ["ci"]
+      "tags": ["ci", "ci:os:ubuntu"]
     }
   }
 }

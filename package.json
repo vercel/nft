@@ -22,10 +22,10 @@
     "prettier-fix": "prettier --write .",
     "test": "jest --verbose",
     "test-verbose": "tsc --sourceMap && jest --verbose --coverage --globals \"{\\\"coverage\\\":true}\"",
-    "test:node-20": "node scripts/test-node.mjs 20",
-    "test:node-22": "node scripts/test-node.mjs 22",
-    "test:node-24": "node scripts/test-node.mjs 24",
-    "test:node-26": "node scripts/test-node.mjs 26"
+    "test:node-20": "corepack pnpm --config.use-node-version=20.20.2 test",
+    "test:node-22": "corepack pnpm --config.use-node-version=22.23.5 test",
+    "test:node-24": "corepack pnpm --config.use-node-version=24.23.0 test",
+    "test:node-26": "corepack pnpm --config.use-node-version=26.14.0 test"
   },
   "prettier": "@vercel/style-guide/prettier",
   "dependencies": {
