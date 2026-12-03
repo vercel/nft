@@ -21,7 +21,11 @@
     "prettier-check": "prettier --check .",
     "prettier-fix": "prettier --write .",
     "test": "jest --verbose",
-    "test-verbose": "tsc --sourceMap && jest --verbose --coverage --globals \"{\\\"coverage\\\":true}\""
+    "test-verbose": "tsc --sourceMap && jest --verbose --coverage --globals \"{\\\"coverage\\\":true}\"",
+    "test:node-20": "pnpm --config.use-node-version=20.20.2 test",
+    "test:node-22": "pnpm --config.use-node-version=22.23.5 test",
+    "test:node-24": "pnpm --config.use-node-version=24.23.0 test",
+    "test:node-26": "pnpm --config.use-node-version=26.14.0 test"
   },
   "prettier": "@vercel/style-guide/prettier",
   "dependencies": {
@@ -133,6 +137,7 @@
     "stripe": "^18.0.0",
     "swig": "^1.4.2",
     "tiny-json-http": "^7.1.2",
+    "turbo": "2.11.7",
     "twilio": "^6.0.2",
     "typescript": "^5.7.2",
     "uglify-js": "^3.6.0",
