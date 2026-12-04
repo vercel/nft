@@ -1,6 +1,6 @@
 import path from 'path';
 import { AsyncHandler, asyncWalk } from 'estree-walker';
-import { attachScopes } from '@rollup/pluginutils';
+import { attachScopes, type AttachedScope } from '@rollup/pluginutils';
 import {
   evaluate,
   UNKNOWN,
@@ -667,6 +667,18 @@ export default async function analyze(
       return;
     }
 
+    if (expression.type === 'Identifier' && loopSpecifiers.size) {
+      let owner: AttachedScope | undefined = scope;
+      while (owner && !Object.hasOwn(owner.declarations, expression.name)) {
+        owner = owner.parent;
+      }
+      const loop = owner && loopSpecifiers.get(owner);
+      if (loop && loop.name === expression.name) {
+        for (const specifier of loop.values) add(specifier);
+        return;
+      }
+    }
+
     let computed = await computePureStaticValue(expression, true);
     if (!computed) return;
 
@@ -687,6 +699,10 @@ export default async function analyze(
   }
 
   let scope = attachScopes(ast, 'scope');
+  const loopSpecifiers = new Map<
+    AttachedScope,
+    { name: string; values: string[] }
+  >();
   if (isAst(ast)) {
     handleWrappers(ast);
     await handleSpecialCases({
@@ -742,6 +758,23 @@ export default async function analyze(
       if (staticChildNode) return;
 
       if (!parent) return;
+
+      if (
+        node.type === 'ForOfStatement' &&
+        node.left.type === 'VariableDeclaration' &&
+        node.left.kind === 'const' &&
+        node.left.declarations[0].id.type === 'Identifier' &&
+        node.right.type === 'ArrayExpression' &&
+        node.right.elements.every(
+          (el: Node | null) =>
+            el?.type === 'Literal' && typeof el.value === 'string',
+        )
+      ) {
+        loopSpecifiers.set(scope, {
+          name: node.left.declarations[0].id.name,
+          values: node.right.elements.map((el: Node) => el.value),
+        });
+      }
 
       if (node.type === 'Identifier') {
         if (
@@ -1318,6 +1351,7 @@ export default async function analyze(
       const parent: Node = _parent as any;
 
       if (node.scope) {
+        if (node.type === 'ForOfStatement') loopSpecifiers.delete(scope);
         if (scope.parent) {
           scope = scope.parent;
         }
