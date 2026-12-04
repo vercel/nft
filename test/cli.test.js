@@ -1,5 +1,5 @@
 const { promisify } = require('util');
-const { existsSync } = require('fs');
+const { existsSync, statSync } = require('fs');
 const { join } = require('path');
 const cp = require('child_process');
 const exec = promisify(cp.exec);
@@ -46,6 +46,27 @@ it('should correctly show size from cli', async () => {
     throw new Error(stderr);
   }
   expect(stdout).toMatch('bytes total');
+});
+
+it.each([
+  ['input.js', ['commonjs-module.js', 'ecmascript-module.js', 'input.js']],
+  ['commonjs-module.js', ['commonjs-module.js']],
+])('counts each traced file once for %s', async (entry, files) => {
+  const cwd = join(__dirname, 'unit/mixed-esm-cjs');
+  const run = async (action) => {
+    const { stdout } = await promisify(cp.execFile)(
+      process.execPath,
+      [join(__dirname, '../out/cli.js'), action, entry],
+      { cwd },
+    );
+    return stdout.trim();
+  };
+  const bytes = files.reduce(
+    (sum, file) => sum + statSync(join(cwd, file)).size,
+    0,
+  );
+  expect(await run('size')).toBe(`${bytes} bytes total`);
+  expect((await run('print')).split(/\r?\n/)).toEqual(['FILELIST:', ...files]);
 });
 
 it('should correctly show why from cli', async () => {
