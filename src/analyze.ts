@@ -674,7 +674,11 @@ export default async function analyze(
       }
       const loop = owner && loopSpecifiers.get(owner);
       if (loop && loop.name === expression.name) {
-        for (const specifier of loop.values) add(specifier);
+        const mode = isImport ? 'import' : 'require';
+        if (!loop.emitted.has(mode)) {
+          loop.emitted.add(mode);
+          for (const specifier of loop.values) add(specifier);
+        }
         return;
       }
     }
@@ -701,7 +705,7 @@ export default async function analyze(
   let scope = attachScopes(ast, 'scope');
   const loopSpecifiers = new Map<
     AttachedScope,
-    { name: string; values: string[] }
+    { name: string; values: Set<string>; emitted: Set<'import' | 'require'> }
   >();
   if (isAst(ast)) {
     handleWrappers(ast);
@@ -772,7 +776,8 @@ export default async function analyze(
       ) {
         loopSpecifiers.set(scope, {
           name: node.left.declarations[0].id.name,
-          values: node.right.elements.map((el: Node) => el.value),
+          values: new Set(node.right.elements.map((el: Node) => el.value)),
+          emitted: new Set(),
         });
       }
 

@@ -13,3 +13,9 @@ for (const path of ['./unused.js']) {
 for (const path of ['./dynamic.mjs']) {
   exports.loadDynamic = () => import(path);
 }
+for (const specifier of ['#dual', '#dual']) {
+  require(specifier);
+  require(specifier);
+  import(specifier);
+  import(specifier);
+}

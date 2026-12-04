@@ -1,7 +1,9 @@
 [
-  "package.json",
+  "test/unit/require-for-of/dual.cjs",
+  "test/unit/require-for-of/dual.mjs",
   "test/unit/require-for-of/dynamic.mjs",
   "test/unit/require-for-of/first.js",
   "test/unit/require-for-of/input.js",
+  "test/unit/require-for-of/package.json",
   "test/unit/require-for-of/second.js"
 ]
