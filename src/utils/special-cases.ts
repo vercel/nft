@@ -84,6 +84,14 @@ const specialCases: Record<string, (o: SpecialCaseOpts) => void> = {
       }
     }
   },
+  lmdb: async ({ id, emitAsset, job }) => {
+    if (id.endsWith('lmdb/dist/index.cjs')) {
+      const dictionary = resolve(dirname(id), '../dict/dict.txt');
+      if ((await job.stat(dictionary))?.isFile()) {
+        emitAsset(dictionary);
+      }
+    }
+  },
   oracledb({ id, ast, emitAsset }) {
     if (id.endsWith('oracledb/lib/oracledb.js')) {
       for (const statement of ast.body) {
