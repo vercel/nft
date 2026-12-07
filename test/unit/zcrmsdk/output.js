@@ -1,0 +1,9 @@
+[
+  "package.json",
+  "test/unit/zcrmsdk/input.js",
+  "test/unit/zcrmsdk/node_modules/@trifoia/zcrmsdk/lib/js/ZCRMRestClient.js",
+  "test/unit/zcrmsdk/node_modules/@trifoia/zcrmsdk/lib/js/local/local_util.js",
+  "test/unit/zcrmsdk/node_modules/@trifoia/zcrmsdk/lib/js/local/token.js",
+  "test/unit/zcrmsdk/node_modules/@trifoia/zcrmsdk/lib/js/mysql/mysql_util.js",
+  "test/unit/zcrmsdk/node_modules/@trifoia/zcrmsdk/package.json"
+]

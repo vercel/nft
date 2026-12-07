@@ -19,6 +19,13 @@ const specialCases: Record<string, (o: SpecialCaseOpts) => void> = {
       emitAssetDirectory(resolve(dirname(id), '..', 'prebuilds'));
     }
   },
+  '@trifoia/zcrmsdk'({ id, emitDependency }) {
+    if (id.endsWith('/lib/js/ZCRMRestClient.js')) {
+      // The SDK chooses its token storage adapter from runtime configuration.
+      emitDependency(resolve(dirname(id), 'local/local_util.js'));
+      emitDependency(resolve(dirname(id), 'mysql/mysql_util.js'));
+    }
+  },
   argon2({ id, emitAssetDirectory }) {
     if (id.endsWith('argon2/argon2.js') || id.endsWith('argon2/argon2.cjs')) {
       emitAssetDirectory(resolve(dirname(id), 'build', 'Release'));

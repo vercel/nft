@@ -43,11 +43,11 @@ async function cli(
     mixedModules: true,
     log: action == 'print' || action == 'build',
   };
-  const { fileList, esmFileList, warnings, reasons } = await nodeFileTrace(
+  const { fileList, warnings, reasons } = await nodeFileTrace(
     [entrypoint],
     opts,
   );
-  const allFiles = [...fileList].concat([...esmFileList]).sort();
+  const allFiles = [...fileList].sort();
   const stdout: string[] = [];
 
   if (action === 'print') {
