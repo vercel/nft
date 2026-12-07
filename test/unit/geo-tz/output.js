@@ -1,0 +1,22 @@
+[
+  "package.json",
+  "test/unit/geo-tz/input.js",
+  "test/unit/geo-tz/node_modules/@turf/boolean-point-in-polygon/dist/js/index.js",
+  "test/unit/geo-tz/node_modules/@turf/boolean-point-in-polygon/package.json",
+  "test/unit/geo-tz/node_modules/@turf/helpers/dist/js/index.js",
+  "test/unit/geo-tz/node_modules/@turf/helpers/package.json",
+  "test/unit/geo-tz/node_modules/@turf/invariant/dist/js/index.js",
+  "test/unit/geo-tz/node_modules/@turf/invariant/package.json",
+  "test/unit/geo-tz/node_modules/geo-tz/data/geo.dat",
+  "test/unit/geo-tz/node_modules/geo-tz/data/index.json",
+  "test/unit/geo-tz/node_modules/geo-tz/dist/geo-tz.js",
+  "test/unit/geo-tz/node_modules/geo-tz/package.json",
+  "test/unit/geo-tz/node_modules/geobuf/decode.js",
+  "test/unit/geo-tz/node_modules/geobuf/encode.js",
+  "test/unit/geo-tz/node_modules/geobuf/index.js",
+  "test/unit/geo-tz/node_modules/geobuf/package.json",
+  "test/unit/geo-tz/node_modules/ieee754/index.js",
+  "test/unit/geo-tz/node_modules/ieee754/package.json",
+  "test/unit/geo-tz/node_modules/pbf/index.js",
+  "test/unit/geo-tz/node_modules/pbf/package.json"
+]

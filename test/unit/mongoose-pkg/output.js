@@ -1,0 +1,22 @@
+[
+  "package.json",
+  "test/unit/mongoose-pkg/input.js",
+  "test/unit/mongoose-pkg/node_modules/bson/lib/bson.cjs",
+  "test/unit/mongoose-pkg/node_modules/bson/package.json",
+  "test/unit/mongoose-pkg/node_modules/mongodb/lib/bson.js",
+  "test/unit/mongoose-pkg/node_modules/mongodb/lib/cmap/handshake/client_metadata.js",
+  "test/unit/mongoose-pkg/node_modules/mongodb/lib/deps.js",
+  "test/unit/mongoose-pkg/node_modules/mongodb/lib/index.js",
+  "test/unit/mongoose-pkg/node_modules/mongodb/package.json",
+  "test/unit/mongoose-pkg/node_modules/mongoose/index.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/cast/uuid.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/driver.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/drivers/node-mongodb-native/index.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/index.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/mongoose.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/schema/index.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/schema/uuid.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/lib/types/buffer.js",
+  "test/unit/mongoose-pkg/node_modules/mongoose/package.json"
+]

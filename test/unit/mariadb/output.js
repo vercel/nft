@@ -1,0 +1,22 @@
+[
+  "package.json",
+  "test/unit/mariadb/input.js",
+  "test/unit/mariadb/node_modules/denque/index.js",
+  "test/unit/mariadb/node_modules/denque/package.json",
+  "test/unit/mariadb/node_modules/lru-cache/dist/commonjs/index.min.js",
+  "test/unit/mariadb/node_modules/lru-cache/dist/commonjs/node/index.min.js",
+  "test/unit/mariadb/node_modules/lru-cache/dist/commonjs/package.json",
+  "test/unit/mariadb/node_modules/lru-cache/package.json",
+  "test/unit/mariadb/node_modules/mariadb/dist/promise.cjs",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/encodings/dbcs-data.js",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/encodings/index.js",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/encodings/internal.js",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/encodings/tables/shiftjis.json",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/lib/bom-handling.js",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/lib/helpers/merge-exports.js",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/lib/index.js",
+  "test/unit/mariadb/node_modules/mariadb/node_modules/iconv-lite/package.json",
+  "test/unit/mariadb/node_modules/mariadb/package.json",
+  "test/unit/mariadb/node_modules/safer-buffer/package.json",
+  "test/unit/mariadb/node_modules/safer-buffer/safer.js"
+]

@@ -1,0 +1,18 @@
+[
+  "package.json",
+  "test/unit/when/input.js",
+  "test/unit/when/node_modules/when/lib/Promise.js",
+  "test/unit/when/node_modules/when/lib/Scheduler.js",
+  "test/unit/when/node_modules/when/lib/TimeoutError.js",
+  "test/unit/when/node_modules/when/lib/apply.js",
+  "test/unit/when/node_modules/when/lib/decorators/array.js",
+  "test/unit/when/node_modules/when/lib/decorators/inspect.js",
+  "test/unit/when/node_modules/when/lib/decorators/timed.js",
+  "test/unit/when/node_modules/when/lib/decorators/unhandledRejection.js",
+  "test/unit/when/node_modules/when/lib/env.js",
+  "test/unit/when/node_modules/when/lib/format.js",
+  "test/unit/when/node_modules/when/lib/makePromise.js",
+  "test/unit/when/node_modules/when/lib/state.js",
+  "test/unit/when/node_modules/when/package.json",
+  "test/unit/when/node_modules/when/when.js"
+]

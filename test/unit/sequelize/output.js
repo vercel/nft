@@ -1,0 +1,17 @@
+[
+  "package.json",
+  "test/unit/sequelize/input.js",
+  "test/unit/sequelize/node_modules/mariadb/dist/promise.cjs",
+  "test/unit/sequelize/node_modules/mariadb/package.json",
+  "test/unit/sequelize/node_modules/sequelize/lib/dialects/abstract/connection-manager.js",
+  "test/unit/sequelize/node_modules/sequelize/lib/dialects/mariadb/connection-manager.js",
+  "test/unit/sequelize/node_modules/sequelize/lib/dialects/mariadb/index.js",
+  "test/unit/sequelize/node_modules/sequelize/lib/index.js",
+  "test/unit/sequelize/node_modules/sequelize/lib/sequelize.js",
+  "test/unit/sequelize/node_modules/sequelize/lib/utils/validator-extras.js",
+  "test/unit/sequelize/node_modules/sequelize/node_modules/validator/index.js",
+  "test/unit/sequelize/node_modules/sequelize/node_modules/validator/lib/isISO8601.js",
+  "test/unit/sequelize/node_modules/sequelize/node_modules/validator/lib/util/assertString.js",
+  "test/unit/sequelize/node_modules/sequelize/node_modules/validator/package.json",
+  "test/unit/sequelize/node_modules/sequelize/package.json"
+]

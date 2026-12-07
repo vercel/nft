@@ -1,0 +1,21 @@
+[
+  "package.json",
+  "test/unit/analytics-node/input.js",
+  "test/unit/analytics-node/node_modules/analytics-node/index.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/index.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/lib/adapters/http.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/lib/adapters/xhr.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/lib/axios.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/lib/defaults/env/FormData.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/lib/defaults/index.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/lib/env/data.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/axios/package.json",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/uuid/dist/index.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/uuid/dist/rng.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/uuid/dist/v4.js",
+  "test/unit/analytics-node/node_modules/analytics-node/node_modules/uuid/package.json",
+  "test/unit/analytics-node/node_modules/analytics-node/package.json",
+  "test/unit/analytics-node/node_modules/form-data/lib/form_data.js",
+  "test/unit/analytics-node/node_modules/form-data/lib/populate.js",
+  "test/unit/analytics-node/node_modules/form-data/package.json"
+]

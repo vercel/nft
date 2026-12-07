@@ -1,0 +1,12 @@
+[
+  "package.json",
+  "test/unit/isomorphic-unfetch/input.js",
+  "test/unit/isomorphic-unfetch/node_modules/data-uri-to-buffer/dist/index.js",
+  "test/unit/isomorphic-unfetch/node_modules/data-uri-to-buffer/package.json",
+  "test/unit/isomorphic-unfetch/node_modules/isomorphic-unfetch/index.js",
+  "test/unit/isomorphic-unfetch/node_modules/isomorphic-unfetch/node_modules/node-fetch/package.json",
+  "test/unit/isomorphic-unfetch/node_modules/isomorphic-unfetch/node_modules/node-fetch/src/body.js",
+  "test/unit/isomorphic-unfetch/node_modules/isomorphic-unfetch/node_modules/node-fetch/src/index.js",
+  "test/unit/isomorphic-unfetch/node_modules/isomorphic-unfetch/package.json",
+  "test/unit/isomorphic-unfetch/node_modules/unfetch/package.json"
+]

@@ -1,0 +1,20 @@
+[
+  "package.json",
+  "test/unit/vm2/input.js",
+  "test/unit/vm2/node_modules/acorn-walk/dist/walk.js",
+  "test/unit/vm2/node_modules/acorn-walk/package.json",
+  "test/unit/vm2/node_modules/typescript/lib/typescript.js",
+  "test/unit/vm2/node_modules/typescript/package.json",
+  "test/unit/vm2/node_modules/vm2/index.js",
+  "test/unit/vm2/node_modules/vm2/lib/bridge.js",
+  "test/unit/vm2/node_modules/vm2/lib/compiler.js",
+  "test/unit/vm2/node_modules/vm2/lib/main.js",
+  "test/unit/vm2/node_modules/vm2/lib/resolver-compat.js",
+  "test/unit/vm2/node_modules/vm2/lib/script.js",
+  "test/unit/vm2/node_modules/vm2/lib/sources.js",
+  "test/unit/vm2/node_modules/vm2/lib/transformer.js",
+  "test/unit/vm2/node_modules/vm2/lib/vm.js",
+  "test/unit/vm2/node_modules/vm2/node_modules/acorn/dist/acorn.js",
+  "test/unit/vm2/node_modules/vm2/node_modules/acorn/package.json",
+  "test/unit/vm2/node_modules/vm2/package.json"
+]

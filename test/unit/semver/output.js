@@ -1,0 +1,17 @@
+[
+  "package.json",
+  "test/unit/semver/input.js",
+  "test/unit/semver/node_modules/semver/classes/semver.js",
+  "test/unit/semver/node_modules/semver/functions/coerce.js",
+  "test/unit/semver/node_modules/semver/functions/compare.js",
+  "test/unit/semver/node_modules/semver/functions/eq.js",
+  "test/unit/semver/node_modules/semver/functions/gt.js",
+  "test/unit/semver/node_modules/semver/functions/lt.js",
+  "test/unit/semver/node_modules/semver/functions/parse.js",
+  "test/unit/semver/node_modules/semver/index.js",
+  "test/unit/semver/node_modules/semver/internal/constants.js",
+  "test/unit/semver/node_modules/semver/internal/debug.js",
+  "test/unit/semver/node_modules/semver/internal/re.js",
+  "test/unit/semver/node_modules/semver/package.json",
+  "test/unit/semver/node_modules/semver/preload.js"
+]

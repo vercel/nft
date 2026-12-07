@@ -1,0 +1,23 @@
+[
+  "package.json",
+  "test/unit/jimp/input.js",
+  "test/unit/jimp/node_modules/@jimp/core/dist/commonjs/index.js",
+  "test/unit/jimp/node_modules/@jimp/core/dist/commonjs/package.json",
+  "test/unit/jimp/node_modules/@jimp/core/package.json",
+  "test/unit/jimp/node_modules/@jimp/js-tiff/dist/commonjs/index.js",
+  "test/unit/jimp/node_modules/@jimp/js-tiff/dist/commonjs/package.json",
+  "test/unit/jimp/node_modules/@jimp/js-tiff/package.json",
+  "test/unit/jimp/node_modules/file-type/core.js",
+  "test/unit/jimp/node_modules/file-type/package.json",
+  "test/unit/jimp/node_modules/ieee754/index.js",
+  "test/unit/jimp/node_modules/ieee754/package.json",
+  "test/unit/jimp/node_modules/jimp/dist/commonjs/index.js",
+  "test/unit/jimp/node_modules/jimp/dist/commonjs/package.json",
+  "test/unit/jimp/node_modules/jimp/package.json",
+  "test/unit/jimp/node_modules/pako/index.js",
+  "test/unit/jimp/node_modules/pako/package.json",
+  "test/unit/jimp/node_modules/token-types/lib/index.js",
+  "test/unit/jimp/node_modules/token-types/package.json",
+  "test/unit/jimp/node_modules/utif2/UTIF.js",
+  "test/unit/jimp/node_modules/utif2/package.json"
+]

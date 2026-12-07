@@ -1,0 +1,18 @@
+[
+  "package.json",
+  "test/unit/google-bigquery/input.js",
+  "test/unit/google-bigquery/node_modules/@google-cloud/bigquery/build/src/bigquery.js",
+  "test/unit/google-bigquery/node_modules/@google-cloud/bigquery/build/src/index.js",
+  "test/unit/google-bigquery/node_modules/@google-cloud/bigquery/package.json",
+  "test/unit/google-bigquery/node_modules/@google-cloud/common/build/src/index.js",
+  "test/unit/google-bigquery/node_modules/@google-cloud/common/build/src/util.js",
+  "test/unit/google-bigquery/node_modules/@google-cloud/common/package.json",
+  "test/unit/google-bigquery/node_modules/google-auth-library/build/src/auth/jwtaccess.js",
+  "test/unit/google-bigquery/node_modules/google-auth-library/build/src/index.js",
+  "test/unit/google-bigquery/node_modules/google-auth-library/package.json",
+  "test/unit/google-bigquery/node_modules/jwa/index.js",
+  "test/unit/google-bigquery/node_modules/jwa/package.json",
+  "test/unit/google-bigquery/node_modules/jws/index.js",
+  "test/unit/google-bigquery/node_modules/jws/lib/sign-stream.js",
+  "test/unit/google-bigquery/node_modules/jws/package.json"
+]

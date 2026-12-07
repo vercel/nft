@@ -1,0 +1,18 @@
+[
+  "package.json",
+  "test/unit/ioredis/input.js",
+  "test/unit/ioredis/node_modules/@ioredis/commands/built/commands.json",
+  "test/unit/ioredis/node_modules/@ioredis/commands/built/index.js",
+  "test/unit/ioredis/node_modules/@ioredis/commands/package.json",
+  "test/unit/ioredis/node_modules/ioredis/built/DataHandler.js",
+  "test/unit/ioredis/node_modules/ioredis/built/Redis.js",
+  "test/unit/ioredis/node_modules/ioredis/built/index.js",
+  "test/unit/ioredis/node_modules/ioredis/package.json",
+  "test/unit/ioredis/node_modules/redis-errors/index.js",
+  "test/unit/ioredis/node_modules/redis-errors/lib/modern.js",
+  "test/unit/ioredis/node_modules/redis-errors/lib/old.js",
+  "test/unit/ioredis/node_modules/redis-errors/package.json",
+  "test/unit/ioredis/node_modules/redis-parser/index.js",
+  "test/unit/ioredis/node_modules/redis-parser/lib/parser.js",
+  "test/unit/ioredis/node_modules/redis-parser/package.json"
+]

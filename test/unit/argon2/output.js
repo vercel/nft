@@ -1,0 +1,19 @@
+[
+  "node_modules/node-gyp-build/index.js",
+  "node_modules/node-gyp-build/node-gyp-build.js",
+  "node_modules/node-gyp-build/package.json",
+  "package.json",
+  "test/unit/argon2/input.js",
+  "test/unit/argon2/node_modules/@phc/format/index.js",
+  "test/unit/argon2/node_modules/@phc/format/package.json",
+  "test/unit/argon2/node_modules/argon2/argon2.cjs",
+  "test/unit/argon2/node_modules/argon2/package.json",
+  "test/unit/argon2/node_modules/argon2/prebuilds/darwin-arm64/argon2.armv8.glibc.node",
+  "test/unit/argon2/node_modules/argon2/prebuilds/darwin-x64/argon2.glibc.node",
+  "test/unit/argon2/node_modules/argon2/prebuilds/freebsd-x64/argon2.glibc.node",
+  "test/unit/argon2/node_modules/argon2/prebuilds/linux-arm64/argon2.armv8.glibc.node",
+  "test/unit/argon2/node_modules/argon2/prebuilds/linux-arm64/argon2.armv8.musl.node",
+  "test/unit/argon2/node_modules/argon2/prebuilds/linux-x64/argon2.glibc.node",
+  "test/unit/argon2/node_modules/argon2/prebuilds/linux-x64/argon2.musl.node",
+  "test/unit/argon2/node_modules/argon2/prebuilds/win32-x64/argon2.glibc.node"
+]

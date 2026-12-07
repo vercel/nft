@@ -1,0 +1,15 @@
+[
+  "package.json",
+  "test/unit/pdf2json/input.js",
+  "test/unit/pdf2json/node_modules/pdf2json/dist/pdfparser.cjs",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/conventions.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/dom-parser.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/dom.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/entities.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/errors.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/grammar.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/index.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/lib/sax.js",
+  "test/unit/pdf2json/node_modules/pdf2json/node_modules/@xmldom/xmldom/package.json",
+  "test/unit/pdf2json/node_modules/pdf2json/package.json"
+]

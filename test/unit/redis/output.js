@@ -1,0 +1,22 @@
+[
+  "package.json",
+  "test/unit/redis/input.js",
+  "test/unit/redis/node_modules/redis-commands/commands.json",
+  "test/unit/redis/node_modules/redis-commands/index.js",
+  "test/unit/redis/node_modules/redis-commands/package.json",
+  "test/unit/redis/node_modules/redis-errors/index.js",
+  "test/unit/redis/node_modules/redis-errors/lib/modern.js",
+  "test/unit/redis/node_modules/redis-errors/lib/old.js",
+  "test/unit/redis/node_modules/redis-errors/package.json",
+  "test/unit/redis/node_modules/redis-parser/index.js",
+  "test/unit/redis/node_modules/redis-parser/lib/parser.js",
+  "test/unit/redis/node_modules/redis-parser/package.json",
+  "test/unit/redis/node_modules/redis/index.js",
+  "test/unit/redis/node_modules/redis/lib/command.js",
+  "test/unit/redis/node_modules/redis/lib/commands.js",
+  "test/unit/redis/node_modules/redis/lib/debug.js",
+  "test/unit/redis/node_modules/redis/lib/utils.js",
+  "test/unit/redis/node_modules/redis/node_modules/denque/index.js",
+  "test/unit/redis/node_modules/redis/node_modules/denque/package.json",
+  "test/unit/redis/node_modules/redis/package.json"
+]
