@@ -1,0 +1,17 @@
+[
+  "package.json",
+  "test/unit/request/input.js",
+  "test/unit/request/node_modules/har-validator/lib/error.js",
+  "test/unit/request/node_modules/har-validator/lib/promise.js",
+  "test/unit/request/node_modules/har-validator/node_modules/ajv/lib/ajv.js",
+  "test/unit/request/node_modules/har-validator/node_modules/ajv/lib/compile/rules.js",
+  "test/unit/request/node_modules/har-validator/node_modules/ajv/lib/dotjs/format.js",
+  "test/unit/request/node_modules/har-validator/node_modules/ajv/lib/dotjs/index.js",
+  "test/unit/request/node_modules/har-validator/node_modules/ajv/lib/refs/json-schema-draft-06.json",
+  "test/unit/request/node_modules/har-validator/node_modules/ajv/package.json",
+  "test/unit/request/node_modules/har-validator/package.json",
+  "test/unit/request/node_modules/request/index.js",
+  "test/unit/request/node_modules/request/lib/har.js",
+  "test/unit/request/node_modules/request/package.json",
+  "test/unit/request/node_modules/request/request.js"
+]

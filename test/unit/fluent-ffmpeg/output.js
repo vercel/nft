@@ -1,0 +1,17 @@
+[
+  "package.json",
+  "test/unit/fluent-ffmpeg/input.js",
+  "test/unit/fluent-ffmpeg/node_modules/async/dist/async.js",
+  "test/unit/fluent-ffmpeg/node_modules/async/package.json",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/index.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/lib/capabilities.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/lib/fluent-ffmpeg.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/lib/options/inputs.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/lib/presets/divx.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/lib/presets/flashvideo.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/lib/presets/podcast.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/lib/utils.js",
+  "test/unit/fluent-ffmpeg/node_modules/fluent-ffmpeg/package.json",
+  "test/unit/fluent-ffmpeg/node_modules/which/package.json",
+  "test/unit/fluent-ffmpeg/node_modules/which/which.js"
+]

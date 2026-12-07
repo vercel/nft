@@ -1,0 +1,14 @@
+[
+  "package.json",
+  "test/unit/axios/input.js",
+  "test/unit/axios/node_modules/axios/dist/node/axios.cjs",
+  "test/unit/axios/node_modules/axios/node_modules/https-proxy-agent/dist/agent.js",
+  "test/unit/axios/node_modules/axios/node_modules/https-proxy-agent/dist/index.js",
+  "test/unit/axios/node_modules/axios/node_modules/https-proxy-agent/package.json",
+  "test/unit/axios/node_modules/axios/package.json",
+  "test/unit/axios/node_modules/follow-redirects/index.js",
+  "test/unit/axios/node_modules/follow-redirects/package.json",
+  "test/unit/axios/node_modules/form-data/lib/form_data.js",
+  "test/unit/axios/node_modules/form-data/lib/populate.js",
+  "test/unit/axios/node_modules/form-data/package.json"
+]

@@ -1,0 +1,23 @@
+[
+  "package.json",
+  "test/unit/sharp/input.js",
+  "test/unit/sharp/node_modules/@img/colour/index.cjs",
+  "test/unit/sharp/node_modules/@img/colour/package.json",
+  "test/unit/sharp/node_modules/@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.8.18.7",
+  "test/unit/sharp/node_modules/@img/sharp-libvips-linux-x64/package.json",
+  "test/unit/sharp/node_modules/@img/sharp-linux-x64/index.cjs",
+  "test/unit/sharp/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.5.node",
+  "test/unit/sharp/node_modules/@img/sharp-linux-x64/package.json",
+  "test/unit/sharp/node_modules/detect-libc/lib/detect-libc.js",
+  "test/unit/sharp/node_modules/detect-libc/package.json",
+  "test/unit/sharp/node_modules/sharp/dist/colour.cjs",
+  "test/unit/sharp/node_modules/sharp/dist/constructor.cjs",
+  "test/unit/sharp/node_modules/sharp/dist/index.cjs",
+  "test/unit/sharp/node_modules/sharp/dist/libvips.cjs",
+  "test/unit/sharp/node_modules/sharp/dist/sharp.cjs",
+  "test/unit/sharp/node_modules/sharp/dist/utility.cjs",
+  "test/unit/sharp/node_modules/sharp/node_modules/semver/index.js",
+  "test/unit/sharp/node_modules/sharp/node_modules/semver/package.json",
+  "test/unit/sharp/node_modules/sharp/node_modules/semver/preload.js",
+  "test/unit/sharp/node_modules/sharp/package.json"
+]

@@ -1,0 +1,11 @@
+[
+  "package.json",
+  "test/unit/leveldown/input.js",
+  "test/unit/leveldown/node_modules/abstract-leveldown/index.js",
+  "test/unit/leveldown/node_modules/abstract-leveldown/package.json",
+  "test/unit/leveldown/node_modules/leveldown/binding.js",
+  "test/unit/leveldown/node_modules/leveldown/leveldown.js",
+  "test/unit/leveldown/node_modules/leveldown/node_modules/node-gyp-build/index.js",
+  "test/unit/leveldown/node_modules/leveldown/node_modules/node-gyp-build/package.json",
+  "test/unit/leveldown/node_modules/leveldown/package.json"
+]

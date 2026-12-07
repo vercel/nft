@@ -1,0 +1,12 @@
+[
+  "package.json",
+  "test/unit/got/input.js",
+  "test/unit/got/node_modules/decompress-response/index.js",
+  "test/unit/got/node_modules/decompress-response/package.json",
+  "test/unit/got/node_modules/got/errors.js",
+  "test/unit/got/node_modules/got/index.js",
+  "test/unit/got/node_modules/got/node_modules/get-stream/buffer-stream.js",
+  "test/unit/got/node_modules/got/node_modules/get-stream/index.js",
+  "test/unit/got/node_modules/got/node_modules/get-stream/package.json",
+  "test/unit/got/node_modules/got/package.json"
+]

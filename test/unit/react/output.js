@@ -1,0 +1,19 @@
+[
+  "package.json",
+  "test/unit/react/input.js",
+  "test/unit/react/node_modules/object-assign/index.js",
+  "test/unit/react/node_modules/object-assign/package.json",
+  "test/unit/react/node_modules/prop-types/checkPropTypes.js",
+  "test/unit/react/node_modules/prop-types/lib/ReactPropTypesSecret.js",
+  "test/unit/react/node_modules/prop-types/lib/has.js",
+  "test/unit/react/node_modules/prop-types/package.json",
+  "test/unit/react/node_modules/react-dom/cjs/react-dom-server.node.development.js",
+  "test/unit/react/node_modules/react-dom/cjs/react-dom-server.node.production.min.js",
+  "test/unit/react/node_modules/react-dom/package.json",
+  "test/unit/react/node_modules/react-dom/server.js",
+  "test/unit/react/node_modules/react-dom/server.node.js",
+  "test/unit/react/node_modules/react/cjs/react.development.js",
+  "test/unit/react/node_modules/react/cjs/react.production.min.js",
+  "test/unit/react/node_modules/react/index.js",
+  "test/unit/react/node_modules/react/package.json"
+]

@@ -1,0 +1,18 @@
+[
+  "package.json",
+  "test/unit/memcached/input.js",
+  "test/unit/memcached/node_modules/hashring/index.js",
+  "test/unit/memcached/node_modules/hashring/package.json",
+  "test/unit/memcached/node_modules/jackpot/index.js",
+  "test/unit/memcached/node_modules/jackpot/ms.js",
+  "test/unit/memcached/node_modules/jackpot/node_modules/retry/index.js",
+  "test/unit/memcached/node_modules/jackpot/node_modules/retry/lib/retry.js",
+  "test/unit/memcached/node_modules/jackpot/node_modules/retry/lib/retry_operation.js",
+  "test/unit/memcached/node_modules/jackpot/node_modules/retry/package.json",
+  "test/unit/memcached/node_modules/jackpot/package.json",
+  "test/unit/memcached/node_modules/memcached/index.js",
+  "test/unit/memcached/node_modules/memcached/lib/connection.js",
+  "test/unit/memcached/node_modules/memcached/lib/memcached.js",
+  "test/unit/memcached/node_modules/memcached/lib/utils.js",
+  "test/unit/memcached/node_modules/memcached/package.json"
+]

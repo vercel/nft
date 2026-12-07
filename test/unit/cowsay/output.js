@@ -1,0 +1,21 @@
+[
+  "package.json",
+  "test/unit/cowsay/input.js",
+  "test/unit/cowsay/node_modules/cowsay/cows/R2-D2.cow",
+  "test/unit/cowsay/node_modules/cowsay/cows/default.cow",
+  "test/unit/cowsay/node_modules/cowsay/cows/tux.cow",
+  "test/unit/cowsay/node_modules/cowsay/index.js",
+  "test/unit/cowsay/node_modules/cowsay/lib/balloon.js",
+  "test/unit/cowsay/node_modules/cowsay/lib/cows.js",
+  "test/unit/cowsay/node_modules/cowsay/lib/faces.js",
+  "test/unit/cowsay/node_modules/cowsay/lib/replacer.js",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/ansi-regex/index.js",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/ansi-regex/package.json",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/string-width/index.js",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/string-width/node_modules/is-fullwidth-code-point/index.js",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/string-width/node_modules/is-fullwidth-code-point/package.json",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/string-width/node_modules/strip-ansi/index.js",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/string-width/node_modules/strip-ansi/package.json",
+  "test/unit/cowsay/node_modules/cowsay/node_modules/string-width/package.json",
+  "test/unit/cowsay/node_modules/cowsay/package.json"
+]

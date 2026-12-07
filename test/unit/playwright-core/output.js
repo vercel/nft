@@ -1,0 +1,22 @@
+[
+  "package.json",
+  "test/unit/playwright-core/input.js",
+  "test/unit/playwright-core/node_modules/playwright-core/bin/PrintDeps.exe",
+  "test/unit/playwright-core/node_modules/playwright-core/bin/install_media_pack.ps1",
+  "test/unit/playwright-core/node_modules/playwright-core/bin/reinstall_chrome_stable_linux.sh",
+  "test/unit/playwright-core/node_modules/playwright-core/bin/reinstall_chrome_stable_mac.sh",
+  "test/unit/playwright-core/node_modules/playwright-core/bin/reinstall_chrome_stable_win.ps1",
+  "test/unit/playwright-core/node_modules/playwright-core/browsers.json",
+  "test/unit/playwright-core/node_modules/playwright-core/index.js",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/inProcessFactory.js",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/inprocess.js",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/server/registry/dependencies.js",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/server/registry/index.js",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/server/trace/viewer/traceViewer.js",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/utils/httpServer.js",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/vite/traceViewer/codicon.79f233d0.ttf",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/vite/traceViewer/index.a60f70ab.css",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/vite/traceViewer/index.html",
+  "test/unit/playwright-core/node_modules/playwright-core/lib/vite/traceViewer/snapshot.html",
+  "test/unit/playwright-core/node_modules/playwright-core/package.json"
+]

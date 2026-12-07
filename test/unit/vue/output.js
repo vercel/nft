@@ -1,0 +1,20 @@
+[
+  "package.json",
+  "test/unit/vue/input.js",
+  "test/unit/vue/node_modules/@vue/compiler-ssr/dist/compiler-ssr.cjs.js",
+  "test/unit/vue/node_modules/@vue/compiler-ssr/package.json",
+  "test/unit/vue/node_modules/@vue/server-renderer/dist/server-renderer.cjs.js",
+  "test/unit/vue/node_modules/@vue/server-renderer/dist/server-renderer.cjs.prod.js",
+  "test/unit/vue/node_modules/@vue/server-renderer/index.js",
+  "test/unit/vue/node_modules/@vue/server-renderer/package.json",
+  "test/unit/vue/node_modules/@vue/shared/dist/shared.cjs.js",
+  "test/unit/vue/node_modules/@vue/shared/dist/shared.cjs.prod.js",
+  "test/unit/vue/node_modules/@vue/shared/index.js",
+  "test/unit/vue/node_modules/@vue/shared/package.json",
+  "test/unit/vue/node_modules/vue/dist/vue.cjs.js",
+  "test/unit/vue/node_modules/vue/dist/vue.cjs.prod.js",
+  "test/unit/vue/node_modules/vue/index.js",
+  "test/unit/vue/node_modules/vue/package.json",
+  "test/unit/vue/node_modules/vue/server-renderer/index.js",
+  "test/unit/vue/node_modules/vue/server-renderer/package.json"
+]
