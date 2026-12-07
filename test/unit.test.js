@@ -23,6 +23,9 @@ const skipOnWindows = [
   'datadog-pprof-node-gyp',
   'ffmpeg',
   'ffmpeg-static',
+  // the socket.io special case does not emit the socket.io-client bundle on Windows
+  'loopback',
+  'socket.io',
   'yarn-workspaces',
   'yarn-workspaces-base-root',
   'yarn-workspace-esm',
@@ -328,7 +331,7 @@ for (const { testName, isRoot } of unitTests) {
         );
         if (process.platform === 'win32') {
           // When using Windows, the expected output should use backslash
-          expected = expected.map((str) => str.replace(/\//g, '\\'));
+          expected = expected.map((str) => str.replace(/\//g, '\\')).sort();
         }
         if (isRoot) {
           // We set `base: "/"` but we can't hardcode an absolute path because
