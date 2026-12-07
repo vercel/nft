@@ -1,0 +1,21 @@
+[
+  "package.json",
+  "test/unit/twilio/input.js",
+  "test/unit/twilio/node_modules/axios/dist/node/axios.cjs",
+  "test/unit/twilio/node_modules/axios/package.json",
+  "test/unit/twilio/node_modules/jsonwebtoken/index.js",
+  "test/unit/twilio/node_modules/jsonwebtoken/package.json",
+  "test/unit/twilio/node_modules/jsonwebtoken/sign.js",
+  "test/unit/twilio/node_modules/jwa/index.js",
+  "test/unit/twilio/node_modules/jwa/package.json",
+  "test/unit/twilio/node_modules/jws/index.js",
+  "test/unit/twilio/node_modules/jws/lib/sign-stream.js",
+  "test/unit/twilio/node_modules/jws/package.json",
+  "test/unit/twilio/node_modules/twilio/lib/base/BaseTwilio.js",
+  "test/unit/twilio/node_modules/twilio/lib/base/RequestClient.js",
+  "test/unit/twilio/node_modules/twilio/lib/index.js",
+  "test/unit/twilio/node_modules/twilio/lib/jwt/AccessToken.js",
+  "test/unit/twilio/node_modules/twilio/lib/rest/Accounts.js",
+  "test/unit/twilio/node_modules/twilio/lib/rest/Twilio.js",
+  "test/unit/twilio/node_modules/twilio/package.json"
+]

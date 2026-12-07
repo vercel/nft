@@ -1,0 +1,14 @@
+[
+  "package.json",
+  "test/unit/otel-api/input.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/api/trace.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/index.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/internal/global-utils.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/platform/index.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/platform/node/globalThis.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/platform/node/index.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/trace-api.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/trace/ProxyTracerProvider.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/build/src/version.js",
+  "test/unit/otel-api/node_modules/@opentelemetry/api/package.json"
+]

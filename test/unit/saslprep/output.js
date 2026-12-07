@@ -1,0 +1,12 @@
+[
+  "package.json",
+  "test/unit/saslprep/input.js",
+  "test/unit/saslprep/node_modules/memory-pager/index.js",
+  "test/unit/saslprep/node_modules/memory-pager/package.json",
+  "test/unit/saslprep/node_modules/saslprep/code-points.mem",
+  "test/unit/saslprep/node_modules/saslprep/index.js",
+  "test/unit/saslprep/node_modules/saslprep/lib/memory-code-points.js",
+  "test/unit/saslprep/node_modules/saslprep/package.json",
+  "test/unit/saslprep/node_modules/sparse-bitfield/index.js",
+  "test/unit/saslprep/node_modules/sparse-bitfield/package.json"
+]

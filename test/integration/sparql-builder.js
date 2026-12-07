@@ -1,2 +1,0 @@
-require('@tpluscode/sparql-builder');
-

@@ -1,0 +1,15 @@
+[
+  "package.json",
+  "test/unit/fetch-h2/input.js",
+  "test/unit/fetch-h2/node_modules/already/dist/index.js",
+  "test/unit/fetch-h2/node_modules/already/package.json",
+  "test/unit/fetch-h2/node_modules/fetch-h2/dist/index.js",
+  "test/unit/fetch-h2/node_modules/fetch-h2/dist/lib/body.js",
+  "test/unit/fetch-h2/node_modules/fetch-h2/dist/lib/context.js",
+  "test/unit/fetch-h2/node_modules/fetch-h2/dist/lib/core.js",
+  "test/unit/fetch-h2/node_modules/fetch-h2/dist/lib/generated/version.js",
+  "test/unit/fetch-h2/node_modules/fetch-h2/node_modules/get-stream/buffer-stream.js",
+  "test/unit/fetch-h2/node_modules/fetch-h2/node_modules/get-stream/index.js",
+  "test/unit/fetch-h2/node_modules/fetch-h2/node_modules/get-stream/package.json",
+  "test/unit/fetch-h2/node_modules/fetch-h2/package.json"
+]

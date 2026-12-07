@@ -1,0 +1,19 @@
+[
+  "node_modules/node-gyp-build/index.js",
+  "node_modules/node-gyp-build/node-gyp-build.js",
+  "node_modules/node-gyp-build/package.json",
+  "package.json",
+  "test/unit/serialport/input.js",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/dist/index.js",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/dist/linux.js",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/dist/load-bindings.js",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/dist/serialport-bindings.js",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/package.json",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/prebuilds/darwin-x64+arm64/@serialport+bindings-cpp.node",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64/@serialport+bindings-cpp.glibc.node",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64/@serialport+bindings-cpp.musl.node",
+  "test/unit/serialport/node_modules/@serialport/bindings-cpp/prebuilds/win32-x64/@serialport+bindings-cpp.node",
+  "test/unit/serialport/node_modules/serialport/dist/index.js",
+  "test/unit/serialport/node_modules/serialport/dist/serialport.js",
+  "test/unit/serialport/node_modules/serialport/package.json"
+]

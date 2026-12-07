@@ -1,0 +1,23 @@
+[
+  "package.json",
+  "test/unit/mysql/input.js",
+  "test/unit/mysql/node_modules/mysql/index.js",
+  "test/unit/mysql/node_modules/mysql/lib/Connection.js",
+  "test/unit/mysql/node_modules/mysql/lib/ConnectionConfig.js",
+  "test/unit/mysql/node_modules/mysql/lib/Pool.js",
+  "test/unit/mysql/node_modules/mysql/lib/PoolCluster.js",
+  "test/unit/mysql/node_modules/mysql/lib/PoolConfig.js",
+  "test/unit/mysql/node_modules/mysql/lib/protocol/Parser.js",
+  "test/unit/mysql/node_modules/mysql/lib/protocol/Protocol.js",
+  "test/unit/mysql/node_modules/mysql/lib/protocol/SqlString.js",
+  "test/unit/mysql/node_modules/mysql/lib/protocol/constants/ssl_profiles.js",
+  "test/unit/mysql/node_modules/mysql/lib/protocol/constants/types.js",
+  "test/unit/mysql/node_modules/mysql/node_modules/bignumber.js/bignumber.js",
+  "test/unit/mysql/node_modules/mysql/node_modules/bignumber.js/package.json",
+  "test/unit/mysql/node_modules/mysql/node_modules/safe-buffer/index.js",
+  "test/unit/mysql/node_modules/mysql/node_modules/safe-buffer/package.json",
+  "test/unit/mysql/node_modules/mysql/package.json",
+  "test/unit/mysql/node_modules/sqlstring/index.js",
+  "test/unit/mysql/node_modules/sqlstring/lib/SqlString.js",
+  "test/unit/mysql/node_modules/sqlstring/package.json"
+]

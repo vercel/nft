@@ -1,0 +1,22 @@
+[
+  "package.json",
+  "test/unit/passport-trakt/input.js",
+  "test/unit/passport-trakt/node_modules/passport-oauth2/lib/index.js",
+  "test/unit/passport-trakt/node_modules/passport-oauth2/lib/strategy.js",
+  "test/unit/passport-trakt/node_modules/passport-oauth2/package.json",
+  "test/unit/passport-trakt/node_modules/passport-strategy/lib/index.js",
+  "test/unit/passport-trakt/node_modules/passport-strategy/lib/strategy.js",
+  "test/unit/passport-trakt/node_modules/passport-strategy/package.json",
+  "test/unit/passport-trakt/node_modules/passport-trakt/lib/index.js",
+  "test/unit/passport-trakt/node_modules/passport-trakt/lib/profile.js",
+  "test/unit/passport-trakt/node_modules/passport-trakt/lib/strategy.js",
+  "test/unit/passport-trakt/node_modules/passport-trakt/package.json",
+  "test/unit/passport-trakt/node_modules/passport/lib/authenticator.js",
+  "test/unit/passport-trakt/node_modules/passport/lib/index.js",
+  "test/unit/passport-trakt/node_modules/passport/lib/strategies/session.js",
+  "test/unit/passport-trakt/node_modules/passport/package.json",
+  "test/unit/passport-trakt/node_modules/pause/index.js",
+  "test/unit/passport-trakt/node_modules/pause/package.json",
+  "test/unit/passport-trakt/node_modules/pkginfo/lib/pkginfo.js",
+  "test/unit/passport-trakt/node_modules/pkginfo/package.json"
+]

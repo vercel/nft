@@ -1,0 +1,6 @@
+{
+  "packageManager": "pnpm@8.14.3",
+  "dependencies": {
+    "sharp": "0.33.2"
+  }
+}

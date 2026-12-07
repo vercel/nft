@@ -1,0 +1,14 @@
+[
+  "package.json",
+  "test/unit/stripe/input.js",
+  "test/unit/stripe/node_modules/stripe/cjs/StripeResource.js",
+  "test/unit/stripe/node_modules/stripe/cjs/net/NodeHttpClient.js",
+  "test/unit/stripe/node_modules/stripe/cjs/package.json",
+  "test/unit/stripe/node_modules/stripe/cjs/platform/NodePlatformFunctions.js",
+  "test/unit/stripe/node_modules/stripe/cjs/resources.js",
+  "test/unit/stripe/node_modules/stripe/cjs/resources/Accounts.js",
+  "test/unit/stripe/node_modules/stripe/cjs/stripe.cjs.node.js",
+  "test/unit/stripe/node_modules/stripe/cjs/stripe.core.js",
+  "test/unit/stripe/node_modules/stripe/cjs/utils.js",
+  "test/unit/stripe/node_modules/stripe/package.json"
+]

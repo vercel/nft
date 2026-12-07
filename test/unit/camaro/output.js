@@ -1,0 +1,21 @@
+[
+  "node_modules/node-gyp-build/index.js",
+  "node_modules/node-gyp-build/node-gyp-build.js",
+  "node_modules/node-gyp-build/package.json",
+  "package.json",
+  "test/unit/camaro/input.js",
+  "test/unit/camaro/node_modules/camaro/dist/camaro.js",
+  "test/unit/camaro/node_modules/camaro/dist/camaro.wasm",
+  "test/unit/camaro/node_modules/camaro/index.js",
+  "test/unit/camaro/node_modules/camaro/package.json",
+  "test/unit/camaro/node_modules/camaro/worker.js",
+  "test/unit/camaro/node_modules/hdr-histogram-percentiles-obj/index.js",
+  "test/unit/camaro/node_modules/hdr-histogram-percentiles-obj/package.json",
+  "test/unit/camaro/node_modules/nice-napi/index.js",
+  "test/unit/camaro/node_modules/nice-napi/package.json",
+  "test/unit/camaro/node_modules/piscina/dist/package.json",
+  "test/unit/camaro/node_modules/piscina/dist/src/common.js",
+  "test/unit/camaro/node_modules/piscina/dist/src/index.js",
+  "test/unit/camaro/node_modules/piscina/dist/src/worker.js",
+  "test/unit/camaro/node_modules/piscina/package.json"
+]

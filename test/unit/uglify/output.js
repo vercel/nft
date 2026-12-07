@@ -1,0 +1,19 @@
+[
+  "package.json",
+  "test/unit/uglify/input.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/ast.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/compress.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/minify.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/mozilla-ast.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/output.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/parse.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/propmangle.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/scope.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/sourcemap.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/transform.js",
+  "test/unit/uglify/node_modules/uglify-js/lib/utils.js",
+  "test/unit/uglify/node_modules/uglify-js/package.json",
+  "test/unit/uglify/node_modules/uglify-js/tools/domprops.json",
+  "test/unit/uglify/node_modules/uglify-js/tools/exports.js",
+  "test/unit/uglify/node_modules/uglify-js/tools/node.js"
+]
