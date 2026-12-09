@@ -290,7 +290,9 @@ const BOUND_REQUIRE = Symbol();
 const repeatGlobRegEx = /([\/\\]\*\*[\/\\]\*)+/g;
 
 // Escape a directory path before using it as a glob prefix, so names
-// like `[id]`, `+(group)` or `{a,b}` are matched as plain text.
+// like `[id]`, `+(group)` or `{a,b}` are matched as plain text. The glob
+// calls also pass `nobrace`: glob expands braces in `ignore` patterns even
+// when they are escaped, and our own patterns never use braces.
 function escapeGlobDir(dir: string) {
   return escapeGlob(dir, { magicalBraces: true });
 }
@@ -429,6 +431,7 @@ export default async function analyze(
         ignore: globDirPath + '/**/node_modules/**/*',
         dot: true,
         nodir: true,
+        nobrace: true,
       });
       files
         .filter(
@@ -652,6 +655,7 @@ export default async function analyze(
         mark: true,
         ignore: globDirPath + '/**/node_modules/**/*',
         nodir: true,
+        nobrace: true,
       });
       files
         .filter(
