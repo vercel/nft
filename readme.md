@@ -227,24 +227,15 @@ Note that the `depth` option cannot be less than 0. Setting a negative value wil
 
 #### Reasons
 
-To get the underlying reasons for individual files being included, a `reasons` object is also provided by the output:
+The `reasons` map is keyed by file paths relative to `base`. For example, if the trace includes `dep.js` in the base directory:
 
 ```js
-const { fileList, reasons } = await nodeFileTrace(files);
+const { reasons } = await nodeFileTrace(files);
+const reason = reasons.get('dep.js');
 ```
 
-The `reasons` output will then be an object of the following form:
+Each entry has three fields:
 
-```js
-{
-  [file: string]: {
-    type: 'dependency' | 'asset' | 'sharedlib',
-    ignored: true | false,
-    parents: string[]
-  }
-}
-```
-
-`reasons` also includes files that were ignored as `ignored: true`, with their `ignoreReason`.
-
-Every file is included because it is referenced by another file. The `parents` list will contain the list of all files that caused this file to be included.
+- `type`: an array of reasons (`initial`, `resolve`, `dependency`, `asset`, or `sharedlib`). A file can have more than one.
+- `parents`: a set of paths to files that caused this file to be included.
+- `ignored`: a boolean indicating whether the file was ignored.
