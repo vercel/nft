@@ -1,0 +1,17 @@
+[
+  "package.json",
+  "test/unit/geoip-lite/input.js",
+  "test/unit/geoip-lite/node_modules/geoip-lite/data/city.checksum",
+  "test/unit/geoip-lite/node_modules/geoip-lite/data/country.checksum",
+  "test/unit/geoip-lite/node_modules/geoip-lite/data/geoip-city-names.dat",
+  "test/unit/geoip-lite/node_modules/geoip-lite/data/geoip-city.dat",
+  "test/unit/geoip-lite/node_modules/geoip-lite/data/geoip-city6.dat",
+  "test/unit/geoip-lite/node_modules/geoip-lite/data/geoip-country.dat",
+  "test/unit/geoip-lite/node_modules/geoip-lite/data/geoip-country6.dat",
+  "test/unit/geoip-lite/node_modules/geoip-lite/lib/fsWatcher.js",
+  "test/unit/geoip-lite/node_modules/geoip-lite/lib/geoip.js",
+  "test/unit/geoip-lite/node_modules/geoip-lite/lib/utils.js",
+  "test/unit/geoip-lite/node_modules/geoip-lite/node_modules/async/dist/async.js",
+  "test/unit/geoip-lite/node_modules/geoip-lite/node_modules/async/package.json",
+  "test/unit/geoip-lite/node_modules/geoip-lite/package.json"
+]

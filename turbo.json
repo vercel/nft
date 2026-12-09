@@ -1,0 +1,33 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "agentGuidance": false,
+  "tasks": {
+    "build": {
+      "outputs": ["out/**"],
+      "tags": ["ci"]
+    },
+    "prettier-check": {
+      "tags": ["ci"]
+    },
+    "test:node-20": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "tags": ["ci", "ci:os:ubuntu"]
+    },
+    "test:node-22": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "tags": ["ci", "ci:os:ubuntu"]
+    },
+    "test:node-24": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "tags": ["ci", "ci:os:ubuntu"]
+    },
+    "test:node-26": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "tags": ["ci", "ci:os:ubuntu"]
+    }
+  }
+}

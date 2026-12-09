@@ -1,0 +1,17 @@
+[
+  "node_modules/bindings/bindings.js",
+  "node_modules/bindings/package.json",
+  "node_modules/file-uri-to-path/index.js",
+  "node_modules/file-uri-to-path/package.json",
+  "package.json",
+  "test/unit/hot-shots/input.js",
+  "test/unit/hot-shots/node_modules/hot-shots/index.js",
+  "test/unit/hot-shots/node_modules/hot-shots/lib/constants.js",
+  "test/unit/hot-shots/node_modules/hot-shots/lib/helpers.js",
+  "test/unit/hot-shots/node_modules/hot-shots/lib/statsFunctions.js",
+  "test/unit/hot-shots/node_modules/hot-shots/lib/statsd.js",
+  "test/unit/hot-shots/node_modules/hot-shots/lib/transport.js",
+  "test/unit/hot-shots/node_modules/hot-shots/package.json",
+  "test/unit/hot-shots/node_modules/unix-dgram/lib/unix_dgram.js",
+  "test/unit/hot-shots/node_modules/unix-dgram/package.json"
+]

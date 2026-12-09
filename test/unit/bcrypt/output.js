@@ -1,0 +1,20 @@
+[
+  "package.json",
+  "test/unit/bcrypt/input.js",
+  "test/unit/bcrypt/node_modules/bcrypt/bcrypt.js",
+  "test/unit/bcrypt/node_modules/bcrypt/lib/binding/napi-v3/bcrypt_lib.node",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/install.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/main.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/node-pre-gyp.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/pre-binding.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/testbinary.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/util/abi_crosswalk.json",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/util/napi.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/util/nw-pre-gyp/index.html",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/util/nw-pre-gyp/package.json",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/util/s3_setup.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/lib/util/versioning.js",
+  "test/unit/bcrypt/node_modules/bcrypt/node_modules/@mapbox/node-pre-gyp/package.json",
+  "test/unit/bcrypt/node_modules/bcrypt/package.json",
+  "test/unit/bcrypt/node_modules/bcrypt/promises.js"
+]

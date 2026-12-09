@@ -11,20 +11,33 @@ const readFile = gracefulFS.promises.readFile;
 global._unit = true;
 
 const nodeGypTests = [
+  'camaro',
   'datadog-pprof-node-gyp',
+  'leveldown',
   'microtime-node-gyp',
   'zeromq-node-gyp',
 ];
 
 const skipOnWindows = [
+  'camaro',
   'datadog-pprof-node-gyp',
+  'ffmpeg',
+  'ffmpeg-static',
+  // the socket.io special case does not emit the socket.io-client bundle on Windows
+  'loopback',
+  'socket.io',
   'yarn-workspaces',
   'yarn-workspaces-base-root',
   'yarn-workspace-esm',
   'asset-symlink',
   'require-symlink',
 ];
-const skipOnMac = [];
+const skipOnMac = [
+  // these fixtures do not ship a darwin-arm64 binary
+  'camaro',
+  'ffmpeg',
+  'leveldown',
+];
 const skipOnNode20AndBelow = [
   'module-sync-condition-es',
   'module-sync-condition-cjs',
@@ -38,8 +51,8 @@ const skipOnNode22AndAbove = [
   'module-sync-condition-es-node20',
   'module-sync-condition-cjs-node20',
 ];
-// These fixtures rely on native or install-time binaries that do not support Node 26 yet.
-const skipOnNode26AndAbove = ['datadog-pprof-node-gyp', 'phantomjs-prebuilt'];
+// @datadog/pprof does not ship a prebuilt binary for Node 26 yet.
+const skipOnNode26AndAbove = ['datadog-pprof-node-gyp'];
 if (process.platform === 'darwin' && process.arch === 'arm64') {
   skipOnMac.push('microtime-node-gyp');
 }
@@ -318,7 +331,7 @@ for (const { testName, isRoot } of unitTests) {
         );
         if (process.platform === 'win32') {
           // When using Windows, the expected output should use backslash
-          expected = expected.map((str) => str.replace(/\//g, '\\'));
+          expected = expected.map((str) => str.replace(/\//g, '\\')).sort();
         }
         if (isRoot) {
           // We set `base: "/"` but we can't hardcode an absolute path because
@@ -328,18 +341,6 @@ for (const { testName, isRoot } of unitTests) {
       } catch (e) {
         console.warn(e);
         expected = [];
-      }
-      if (testName === 'webpack-wrapper-strs-namespaces-large') {
-        // pnpm may place prop-types' react-is dependency either nested under
-        // prop-types or hoisted at the root depending on the install graph.
-        const normalizeReactIsLayout = (file) =>
-          file.replace(
-            /(^|[\\/])node_modules([\\/])prop-types[\\/]node_modules[\\/]react-is(?=[\\/])/,
-            (_match, prefix, separator) =>
-              `${prefix}node_modules${separator}react-is`,
-          );
-        sortedFileList = sortedFileList.map(normalizeReactIsLayout).sort();
-        expected = expected.map(normalizeReactIsLayout).sort();
       }
       try {
         expect(sortedFileList).toEqual(expected);

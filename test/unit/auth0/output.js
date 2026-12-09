@@ -1,0 +1,21 @@
+[
+  "package.json",
+  "test/unit/auth0/input.js",
+  "test/unit/auth0/node_modules/auth0/dist/cjs/auth/client-authentication.js",
+  "test/unit/auth0/node_modules/auth0/dist/cjs/auth/index.js",
+  "test/unit/auth0/node_modules/auth0/dist/cjs/index.js",
+  "test/unit/auth0/node_modules/auth0/dist/cjs/lib/middleware/auth0-client-telemetry.js",
+  "test/unit/auth0/node_modules/auth0/dist/cjs/management/index.js",
+  "test/unit/auth0/node_modules/auth0/dist/cjs/management/wrapper/ManagementClient.js",
+  "test/unit/auth0/node_modules/auth0/dist/cjs/utils.js",
+  "test/unit/auth0/node_modules/auth0/node_modules/uuid/dist/cjs/index.js",
+  "test/unit/auth0/node_modules/auth0/node_modules/uuid/dist/cjs/package.json",
+  "test/unit/auth0/node_modules/auth0/node_modules/uuid/dist/cjs/rng.js",
+  "test/unit/auth0/node_modules/auth0/node_modules/uuid/dist/cjs/stringify.js",
+  "test/unit/auth0/node_modules/auth0/node_modules/uuid/dist/cjs/v4.js",
+  "test/unit/auth0/node_modules/auth0/node_modules/uuid/package.json",
+  "test/unit/auth0/node_modules/auth0/package.json",
+  "test/unit/auth0/node_modules/jose/dist/node/cjs/index.js",
+  "test/unit/auth0/node_modules/jose/dist/node/cjs/jwt/sign.js",
+  "test/unit/auth0/node_modules/jose/package.json"
+]

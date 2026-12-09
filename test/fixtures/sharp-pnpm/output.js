@@ -1,0 +1,22 @@
+[
+  "input.js",
+  "node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.0.1/node_modules/@img/sharp-libvips-linux-x64/lib/index.js",
+  "node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.0.1/node_modules/@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.42",
+  "node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.0.1/node_modules/@img/sharp-libvips-linux-x64/package.json",
+  "node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.0.1/node_modules/@img/sharp-libvips-linux-x64/versions.json",
+  "node_modules/.pnpm/@img+sharp-linux-x64@0.33.2/node_modules/@img/sharp-libvips-linux-x64",
+  "node_modules/.pnpm/@img+sharp-linux-x64@0.33.2/node_modules/@img/sharp-linux-x64/LICENSE",
+  "node_modules/.pnpm/@img+sharp-linux-x64@0.33.2/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64.node",
+  "node_modules/.pnpm/@img+sharp-linux-x64@0.33.2/node_modules/@img/sharp-linux-x64/package.json",
+  "node_modules/.pnpm/detect-libc@2.1.2/node_modules/detect-libc/lib/detect-libc.js",
+  "node_modules/.pnpm/detect-libc@2.1.2/node_modules/detect-libc/package.json",
+  "node_modules/.pnpm/sharp@0.33.2/node_modules/@img/sharp-libvips-linux-x64",
+  "node_modules/.pnpm/sharp@0.33.2/node_modules/@img/sharp-linux-x64",
+  "node_modules/.pnpm/sharp@0.33.2/node_modules/detect-libc",
+  "node_modules/.pnpm/sharp@0.33.2/node_modules/sharp/lib/index.js",
+  "node_modules/.pnpm/sharp@0.33.2/node_modules/sharp/lib/libvips.js",
+  "node_modules/.pnpm/sharp@0.33.2/node_modules/sharp/lib/sharp.js",
+  "node_modules/.pnpm/sharp@0.33.2/node_modules/sharp/package.json",
+  "node_modules/sharp",
+  "package.json"
+]

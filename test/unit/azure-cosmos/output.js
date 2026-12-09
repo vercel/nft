@@ -1,0 +1,16 @@
+[
+  "package.json",
+  "test/unit/azure-cosmos/input.js",
+  "test/unit/azure-cosmos/node_modules/@azure/core-rest-pipeline/dist/commonjs/index.js",
+  "test/unit/azure-cosmos/node_modules/@azure/core-rest-pipeline/dist/commonjs/log.js",
+  "test/unit/azure-cosmos/node_modules/@azure/core-rest-pipeline/dist/commonjs/package.json",
+  "test/unit/azure-cosmos/node_modules/@azure/core-rest-pipeline/dist/commonjs/pipeline.js",
+  "test/unit/azure-cosmos/node_modules/@azure/core-rest-pipeline/package.json",
+  "test/unit/azure-cosmos/node_modules/@azure/cosmos/dist/index.js",
+  "test/unit/azure-cosmos/node_modules/@azure/cosmos/package.json",
+  "test/unit/azure-cosmos/node_modules/@azure/logger/dist/commonjs/debug.js",
+  "test/unit/azure-cosmos/node_modules/@azure/logger/dist/commonjs/index.js",
+  "test/unit/azure-cosmos/node_modules/@azure/logger/dist/commonjs/log.js",
+  "test/unit/azure-cosmos/node_modules/@azure/logger/dist/commonjs/package.json",
+  "test/unit/azure-cosmos/node_modules/@azure/logger/package.json"
+]

@@ -1,0 +1,20 @@
+[
+  "package.json",
+  "test/unit/aws-sdk/input.js",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/client-s3/dist-cjs/index.js",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.js",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/client-s3/package.json",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/core/client.js",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/core/dist-cjs/index.js",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/core/dist-cjs/submodules/client/index.js",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/core/dist-cjs/submodules/httpAuthSchemes/index.js",
+  "test/unit/aws-sdk/node_modules/@aws-sdk/core/package.json",
+  "test/unit/aws-sdk/node_modules/@smithy/core/dist-cjs/index.js",
+  "test/unit/aws-sdk/node_modules/@smithy/core/dist-cjs/submodules/protocols/index.js",
+  "test/unit/aws-sdk/node_modules/@smithy/core/package.json",
+  "test/unit/aws-sdk/node_modules/@smithy/core/protocols.js",
+  "test/unit/aws-sdk/node_modules/@smithy/signature-v4/dist-cjs/index.js",
+  "test/unit/aws-sdk/node_modules/@smithy/signature-v4/package.json",
+  "test/unit/aws-sdk/node_modules/@smithy/smithy-client/dist-cjs/index.js",
+  "test/unit/aws-sdk/node_modules/@smithy/smithy-client/package.json"
+]

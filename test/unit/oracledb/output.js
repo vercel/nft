@@ -1,0 +1,9 @@
+[
+  "package.json",
+  "test/unit/oracledb/input.js",
+  "test/unit/oracledb/node_modules/oracledb/index.js",
+  "test/unit/oracledb/node_modules/oracledb/lib/oracledb.js",
+  "test/unit/oracledb/node_modules/oracledb/lib/thin/index.js",
+  "test/unit/oracledb/node_modules/oracledb/lib/util.js",
+  "test/unit/oracledb/node_modules/oracledb/package.json"
+]

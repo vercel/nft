@@ -1,0 +1,19 @@
+[
+  "package.json",
+  "test/unit/firebase/input.js",
+  "test/unit/firebase/node_modules/@firebase/app-compat/dist/index.cjs.js",
+  "test/unit/firebase/node_modules/@firebase/app-compat/package.json",
+  "test/unit/firebase/node_modules/@firebase/database-compat/dist/index.js",
+  "test/unit/firebase/node_modules/@firebase/database-compat/package.json",
+  "test/unit/firebase/node_modules/@firebase/database/dist/index.node.cjs.js",
+  "test/unit/firebase/node_modules/@firebase/database/package.json",
+  "test/unit/firebase/node_modules/@firebase/firestore-compat/dist/index.node.cjs.js",
+  "test/unit/firebase/node_modules/@firebase/firestore-compat/package.json",
+  "test/unit/firebase/node_modules/firebase/compat/app/dist/index.cjs.js",
+  "test/unit/firebase/node_modules/firebase/compat/app/package.json",
+  "test/unit/firebase/node_modules/firebase/compat/database/dist/index.cjs.js",
+  "test/unit/firebase/node_modules/firebase/compat/database/package.json",
+  "test/unit/firebase/node_modules/firebase/compat/firestore/dist/index.cjs.js",
+  "test/unit/firebase/node_modules/firebase/compat/firestore/package.json",
+  "test/unit/firebase/node_modules/firebase/package.json"
+]

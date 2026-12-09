@@ -1,0 +1,9 @@
+[
+  "package.json",
+  "test/unit/ffmpeg/input.js",
+  "test/unit/ffmpeg/node_modules/@ffmpeg-installer/ffmpeg/index.js",
+  "test/unit/ffmpeg/node_modules/@ffmpeg-installer/ffmpeg/lib/verify-file.js",
+  "test/unit/ffmpeg/node_modules/@ffmpeg-installer/ffmpeg/package.json",
+  "test/unit/ffmpeg/node_modules/@ffmpeg-installer/linux-x64/ffmpeg",
+  "test/unit/ffmpeg/node_modules/@ffmpeg-installer/linux-x64/package.json"
+]

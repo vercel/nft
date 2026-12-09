@@ -1,6 +1,6 @@
 import path from 'path';
 import { AsyncHandler, asyncWalk } from 'estree-walker';
-import { attachScopes } from '@rollup/pluginutils';
+import { attachScopes, type AttachedScope } from '@rollup/pluginutils';
 import {
   evaluate,
   UNKNOWN,
@@ -675,6 +675,22 @@ export default async function analyze(
       return;
     }
 
+    if (expression.type === 'Identifier' && loopSpecifiers.size) {
+      let owner: AttachedScope | undefined = scope;
+      while (owner && !Object.hasOwn(owner.declarations, expression.name)) {
+        owner = owner.parent;
+      }
+      const loop = owner && loopSpecifiers.get(owner);
+      if (loop && loop.name === expression.name) {
+        const mode = isImport ? 'import' : 'require';
+        if (!loop.emitted.has(mode)) {
+          loop.emitted.add(mode);
+          for (const specifier of loop.values) add(specifier);
+        }
+        return;
+      }
+    }
+
     let computed = await computePureStaticValue(expression, true);
     if (!computed) return;
 
@@ -695,6 +711,10 @@ export default async function analyze(
   }
 
   let scope = attachScopes(ast, 'scope');
+  const loopSpecifiers = new Map<
+    AttachedScope,
+    { name: string; values: Set<string>; emitted: Set<'import' | 'require'> }
+  >();
   if (isAst(ast)) {
     handleWrappers(ast);
     await handleSpecialCases({
@@ -750,6 +770,24 @@ export default async function analyze(
       if (staticChildNode) return;
 
       if (!parent) return;
+
+      if (
+        node.type === 'ForOfStatement' &&
+        node.left.type === 'VariableDeclaration' &&
+        node.left.kind === 'const' &&
+        node.left.declarations[0].id.type === 'Identifier' &&
+        node.right.type === 'ArrayExpression' &&
+        node.right.elements.every(
+          (el: Node | null) =>
+            el?.type === 'Literal' && typeof el.value === 'string',
+        )
+      ) {
+        loopSpecifiers.set(scope, {
+          name: node.left.declarations[0].id.name,
+          values: new Set(node.right.elements.map((el: Node) => el.value)),
+          emitted: new Set(),
+        });
+      }
 
       if (node.type === 'Identifier') {
         if (
@@ -1326,6 +1364,7 @@ export default async function analyze(
       const parent: Node = _parent as any;
 
       if (node.scope) {
+        if (node.type === 'ForOfStatement') loopSpecifiers.delete(scope);
         if (scope.parent) {
           scope = scope.parent;
         }
@@ -1424,6 +1463,28 @@ export default async function analyze(
         : path.resolve(value);
   }
 
+  async function emitLogicalFallbacks({ value, wildcards }: StaticValue) {
+    if (typeof value !== 'string' || !wildcards) return;
+    for (let i = 0; i < wildcards.length; i++) {
+      const node: Node = wildcards[i] as any;
+      if (
+        node.type !== 'LogicalExpression' ||
+        (node.operator !== '||' && node.operator !== '??')
+      )
+        continue;
+      const fallback = await computePureStaticValue(node.right, false);
+      if (!fallback || !('value' in fallback)) continue;
+      if (typeof fallback.value !== 'string') continue;
+      let index = 0;
+      const assetPath = value.replace(wildcardRegEx, (match) =>
+        index++ === i ? fallback.value : match,
+      );
+      try {
+        await emitAssetPath(resolveAbsolutePathOrUrl(assetPath));
+      } catch (e) {}
+    }
+  }
+
   async function emitStaticChildAsset() {
     if (!staticChildValue) {
       return;
@@ -1437,6 +1498,7 @@ export default async function analyze(
         const resolved = resolveAbsolutePathOrUrl(staticChildValue.value);
         await emitAssetPath(resolved);
       } catch (e) {}
+      await emitLogicalFallbacks(staticChildValue);
     } else if (
       'ifTrue' in staticChildValue &&
       'else' in staticChildValue &&
