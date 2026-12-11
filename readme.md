@@ -237,5 +237,5 @@ const reason = reasons.get('dep.js');
 Each entry has three fields:
 
 - `type`: an array of reasons (`initial`, `resolve`, `dependency`, `asset`, or `sharedlib`). A file can have more than one.
-- `parents`: a set of paths to files that caused this file to be included.
-- `ignored`: a boolean indicating whether the file was ignored.
+- `parents`: a set of paths, relative to `base`, to the files that caused this file to be included. An initial entry point can have an empty set.
+- `ignored`: files skipped by the `ignore` option can still have an entry in `reasons` with `ignored: true`, even though they are absent from `fileList`.
