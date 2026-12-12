@@ -84,6 +84,7 @@ export class Job {
   public fileList: Set<string>;
   public esmFileList: Set<string>;
   public processed: Set<string>;
+  private readonly processedDepth?: Map<string, number>;
   public warnings: Set<Error>;
   public reasons: NodeFileTraceReasons = new Map();
   private cachedFileSystem: CachedFileSystem;
@@ -175,6 +176,7 @@ export class Job {
     this.fileList = new Set();
     this.esmFileList = new Set();
     this.processed = new Set();
+    if (Number.isFinite(depth)) this.processedDepth = new Map();
     this.warnings = new Set();
   }
 
@@ -356,13 +358,18 @@ export class Job {
     // file location, not the symlink location
     const realPath = await this.realpath(path, parent);
 
-    if (this.processed.has(realPath)) {
+    // A shorter path can reach a shared file with more depth left to trace.
+    const alreadyTraced = this.processedDepth
+      ? (this.processedDepth.get(realPath) ?? -1) >= depth
+      : this.processed.has(realPath);
+    if (alreadyTraced) {
       if (parent) {
         await this.emitFile(path, 'dependency', parent);
       }
       return;
     }
     this.processed.add(realPath);
+    this.processedDepth?.set(realPath, depth);
 
     // Additional dependencies.
     const additionalDeps = this.remappings.get(realPath);
