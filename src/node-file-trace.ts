@@ -63,6 +63,12 @@ export async function nodeFileTrace(
   return result;
 }
 
+// `path.relative()` returns an absolute path when both sides are on different
+// Windows drives, so a leading `..` check alone would miss those.
+function isOutsideBase(path: string) {
+  return path.startsWith('..' + sep) || isAbsolute(path);
+}
+
 export class Job {
   public ts: boolean;
   public base: string;
@@ -111,14 +117,14 @@ export class Job {
     this.ts = ts;
     base = resolve(base);
     this.ignoreFn = (path: string) => {
-      if (path.startsWith('..' + sep)) return true;
+      if (isOutsideBase(path)) return true;
       return false;
     };
     if (typeof ignore === 'string') ignore = [ignore];
     if (typeof ignore === 'function') {
       const ig = ignore;
       this.ignoreFn = (path: string) => {
-        if (path.startsWith('..' + sep)) return true;
+        if (isOutsideBase(path)) return true;
         if (ig(path)) return true;
         return false;
       };
@@ -127,7 +133,7 @@ export class Job {
         relative(base, resolve(base || process.cwd(), ignore)),
       );
       this.ignoreFn = (path: string) => {
-        if (path.startsWith('..' + sep)) return true;
+        if (isOutsideBase(path)) return true;
         if (isMatch(path, resolvedIgnores)) return true;
         return false;
       };
