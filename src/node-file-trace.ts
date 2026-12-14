@@ -25,9 +25,9 @@ function inPath(path: string, parent: string) {
   return path.startsWith(pathWithSep) && path !== pathWithSep;
 }
 
-// relative() ignores letter case on Windows, as the check in emitFile() does
-function isOutside(path: string, base: string) {
-  const fromBase = relative(base, path);
+// Treat absolute paths as outside the base because relative() returns one
+// when the target is on a different Windows drive.
+function isOutsideBase(fromBase: string) {
   return (
     fromBase === '..' || fromBase.startsWith('..' + sep) || isAbsolute(fromBase)
   );
@@ -61,12 +61,6 @@ export async function nodeFileTrace(
     warnings: job.warnings,
   };
   return result;
-}
-
-// `path.relative()` returns an absolute path when both sides are on different
-// Windows drives, so a leading `..` check alone would miss those.
-function isOutsideBase(path: string) {
-  return path.startsWith('..' + sep) || isAbsolute(path);
 }
 
 export class Job {
@@ -288,8 +282,12 @@ export class Job {
       const resolved = resolve(parentPath, symlink);
       const realParent = await this.realpath(parentPath, parent);
       const realPath = await this.realpath(resolved, parent, seen);
-      // the target outside base is ignored, so its symlink would dangle
-      if (inPath(path, realParent) && !isOutside(realPath, this.base))
+      // Skip symlinks whose targets are outside the base, since they would dangle.
+      // relative() handles Windows path casing the same way as emitFile().
+      if (
+        inPath(path, realParent) &&
+        !isOutsideBase(relative(this.base, realPath))
+      )
         await this.emitFile(path, 'resolve', parent, true);
       return realPath;
     }
