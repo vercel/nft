@@ -1,3 +1,4 @@
+import url from 'url';
 import { EvaluatedValue, StaticValue, ConditionalValue, Node } from './types';
 type Walk = (node: Node) => Promise<EvaluatedValue> | undefined;
 type State = { computeBranches: boolean; vars: Record<string, any> };
@@ -498,7 +499,12 @@ const visitors: Record<
   ) {
     // new URL('./local', parent)
     const cls = await walk(node.callee);
-    if (cls && 'value' in cls && cls.value === URL && node.arguments.length) {
+    if (
+      cls &&
+      'value' in cls &&
+      (cls.value === URL || cls.value === url.URL) &&
+      node.arguments.length
+    ) {
       const arg = await walk(node.arguments[0]);
       if (!arg) return undefined;
       let parent = null;

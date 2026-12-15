@@ -26,7 +26,7 @@ import nodeGypBuild from 'node-gyp-build';
 //@ts-ignore
 import mapboxPregyp from '@mapbox/node-pre-gyp';
 import { Job } from './node-file-trace';
-import { fileURLToPath, pathToFileURL, URL } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const isStringLiteral = (node: Node) =>
   node.type === 'Literal' && typeof node.value === 'string';
@@ -176,6 +176,7 @@ const staticModules = Object.assign(Object.create(null), {
   url: {
     default: url,
     ...url,
+    URL,
   },
   '@mapbox/node-pre-gyp': {
     default: mapboxPregyp,
