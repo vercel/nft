@@ -153,3 +153,44 @@ it('stops evaluating replace calls that grow the string', async () => {
     }
   }
 }, 30_000);
+
+it('traces new URL assets when node:url URL is wrapped', async () => {
+  const url = require('url');
+  const OriginalURL = url.URL;
+  class WrappedURL extends OriginalURL {}
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nft-wrapped-url-'));
+  try {
+    url.URL = WrappedURL;
+    let isolatedNodeFileTrace;
+    jest.isolateModules(() => {
+      ({ nodeFileTrace: isolatedNodeFileTrace } = require('../out/index.js'));
+    });
+
+    fs.writeFileSync(path.join(dir, 'global.txt'), 'a');
+    fs.writeFileSync(path.join(dir, 'named.txt'), 'b');
+    fs.writeFileSync(path.join(dir, 'default.txt'), 'c');
+    fs.writeFileSync(
+      path.join(dir, 'index.mjs'),
+      `import fs from 'fs';
+import nodeUrl, { URL as NamedURL, fileURLToPath } from 'node:url';
+fs.readFileSync(fileURLToPath(new URL('./global.txt', import.meta.url)));
+fs.readFileSync(fileURLToPath(new NamedURL('./named.txt', import.meta.url)));
+fs.readFileSync(fileURLToPath(new nodeUrl.URL('./default.txt', import.meta.url)));
+`,
+    );
+
+    const { fileList } = await isolatedNodeFileTrace(
+      [path.join(dir, 'index.mjs')],
+      { base: dir },
+    );
+    expect([...fileList].sort()).toEqual([
+      'default.txt',
+      'global.txt',
+      'index.mjs',
+      'named.txt',
+    ]);
+  } finally {
+    url.URL = OriginalURL;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
