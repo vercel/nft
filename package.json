@@ -25,7 +25,7 @@
     "test:node-20": "pnpm --config.use-node-version=20.20.2 test",
     "test:node-22": "pnpm --config.use-node-version=22.24.0 test",
     "test:node-24": "pnpm --config.use-node-version=24.24.0 test",
-    "test:node-26": "pnpm --config.use-node-version=26.15.0 test"
+    "test:node-26": "pnpm --config.use-node-version=26.15.1 test"
   },
   "prettier": "@vercel/style-guide/prettier",
   "dependencies": {
