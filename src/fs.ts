@@ -95,18 +95,29 @@ export class CachedFileSystem {
     const pending = this.textFileCache.get(path);
     if (pending !== undefined) return pending;
 
-    const readPromise = this.executeFileIO(
-      path,
-      this._internalReadTextFile,
-    ).then((result) => {
-      if (result !== BINARY_FILE) {
-        this.fileCache.set(path, Promise.resolve(result));
-      }
-      return result;
-    });
+    const readPromise = this._readTextFile(path);
     this.textFileCache.set(path, readPromise);
 
     return readPromise;
+  }
+
+  private async _readTextFile(
+    path: string,
+  ): Promise<string | null | typeof BINARY_FILE> {
+    const stats = await this.stat(path);
+    if (stats === null || stats.isDirectory()) {
+      this.fileCache.set(path, Promise.resolve(null));
+      return null;
+    }
+    if (!stats.isFile()) {
+      return BINARY_FILE;
+    }
+
+    const result = await this.executeFileIO(path, this._internalReadTextFile);
+    if (result !== BINARY_FILE) {
+      this.fileCache.set(path, Promise.resolve(result));
+    }
+    return result;
   }
 
   async stat(path: string): Promise<Stats | null> {
@@ -151,13 +162,6 @@ export class CachedFileSystem {
     let fh: FileHandle | undefined;
     try {
       fh = await fsOpen(path, OPEN_READ_FLAGS);
-      const stats = await fh.stat();
-      if (stats.isDirectory()) {
-        return null;
-      }
-      if (!stats.isFile()) {
-        return BINARY_FILE;
-      }
       const probe = Buffer.allocUnsafe(BINARY_PROBE_BYTES);
       let probeBytes = 0;
       while (probeBytes < BINARY_PROBE_BYTES) {
@@ -185,9 +189,6 @@ export class CachedFileSystem {
     } catch (e: any) {
       if (e.code === 'ENOENT' || e.code === 'EISDIR') {
         return null;
-      }
-      if (e.code === 'ENXIO' || e.code === 'EOPNOTSUPP') {
-        return BINARY_FILE;
       }
       throw e;
     } finally {

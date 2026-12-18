@@ -399,10 +399,18 @@ describe('binary file probing during nodeFileTrace', () => {
     );
 
     fs.promises.open.mockRejectedValueOnce(
+      Object.assign(new Error('not found'), { code: 'ENOENT' }),
+    );
+    expect(await cachedFs.readTextFile(path.join(base, 'empty-file'))).toBe(
+      null,
+    );
+
+    const errorFs = new CachedFileSystem({ fileIOConcurrency: 4 });
+    fs.promises.open.mockRejectedValueOnce(
       Object.assign(new Error('permission denied'), { code: 'EACCES' }),
     );
     await expect(
-      cachedFs.readTextFile(path.join(base, 'unreadable')),
+      errorFs.readTextFile(path.join(base, 'empty-file')),
     ).rejects.toMatchObject({ code: 'EACCES' });
   });
 
@@ -431,6 +439,7 @@ describe('binary file probing during nodeFileTrace', () => {
         const cachedFs = new CachedFileSystem({ fileIOConcurrency: 4 });
         expect(await cachedFs.readTextFile(fifoPath)).toBe(BINARY_FILE);
         expect(await cachedFs.readTextFile(sockPath)).toBe(BINARY_FILE);
+        expect(fs.promises.open).not.toHaveBeenCalled();
       } finally {
         await new Promise((resolve) => server.close(resolve));
       }
