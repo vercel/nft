@@ -1,0 +1,9 @@
+[
+  "package.json",
+  "test/unit/wildcard-symlink/assets/asset1.txt",
+  "test/unit/wildcard-symlink/assets/link",
+  "test/unit/wildcard-symlink/assets/sub/asset2.txt",
+  "test/unit/wildcard-symlink/input.js",
+  "test/unit/wildcard-symlink/linked/asset3.txt",
+  "test/unit/wildcard-symlink/linked/deep/asset4.txt"
+]

@@ -31,6 +31,7 @@ const skipOnWindows = [
   'yarn-workspace-esm',
   'asset-symlink',
   'require-symlink',
+  'wildcard-symlink',
 ];
 const skipOnMac = [
   // these fixtures do not ship a darwin-arm64 binary
