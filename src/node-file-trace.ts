@@ -18,7 +18,23 @@ import analyze, { AnalyzeResult } from './analyze';
 import resolveDependency, { NotFoundError } from './resolve-dependency';
 import { isMatch } from 'picomatch';
 import { sharedLibEmit } from './utils/sharedlib-emit';
-import { CachedFileSystem } from './fs';
+import { BINARY_FILE, CachedFileSystem, isBinaryContent } from './fs';
+
+const TEXT_SOURCE_EXTENSIONS = new Set([
+  '.js',
+  '.mjs',
+  '.cjs',
+  '.ts',
+  '.mts',
+  '.cts',
+  '.jsx',
+  '.tsx',
+  '.json',
+]);
+
+function isTextSourceExtension(path: string) {
+  return TEXT_SOURCE_EXTENSIONS.has(extname(path).toLowerCase());
+}
 
 function inPath(path: string, parent: string) {
   const pathWithSep = join(parent, sep);
@@ -267,6 +283,22 @@ export class Job {
     return this.cachedFileSystem.readFile(path);
   }
 
+  private async readSourceFile(
+    realPath: string,
+  ): Promise<string | null | typeof BINARY_FILE> {
+    if (isTextSourceExtension(realPath)) {
+      const source = await this.readFile(realPath);
+      return source === null ? null : source.toString();
+    }
+    if (this.readFile === Job.prototype.readFile) {
+      return this.cachedFileSystem.readTextFile(realPath);
+    }
+    const source = await this.readFile(realPath);
+    if (source === null) return null;
+    if (isBinaryContent(source)) return BINARY_FILE;
+    return source.toString();
+  }
+
   async realpath(
     path: string,
     parent?: string,
@@ -404,20 +436,29 @@ export class Job {
     if (cachedAnalysis) {
       analyzeResult = cachedAnalysis;
     } else {
-      const source = await this.readFile(realPath);
+      const source = await this.readSourceFile(realPath);
       if (source === null)
         throw new Error('File ' + realPath + ' does not exist.');
-      // analyze should not have any side-effects e.g. calling `job.emitFile`
-      // directly as this will not be included in the cachedAnalysis and won't
-      // be emit for successive runs that leverage the cache
-      try {
-        analyzeResult = await analyze(realPath, source.toString(), this);
-      } catch (e: any) {
-        if (!(e instanceof RangeError)) throw e;
-        this.warnings.add(
-          new Error(`Failed to analyze ${realPath}:\n${e.message}`),
-        );
-        return;
+      if (source === BINARY_FILE) {
+        analyzeResult = {
+          assets: new Set(),
+          deps: new Set(),
+          imports: new Set(),
+          isESM: false,
+        };
+      } else {
+        // analyze should not have any side-effects e.g. calling `job.emitFile`
+        // directly as this will not be included in the cachedAnalysis and won't
+        // be emit for successive runs that leverage the cache
+        try {
+          analyzeResult = await analyze(realPath, source, this);
+        } catch (e: any) {
+          if (!(e instanceof RangeError)) throw e;
+          this.warnings.add(
+            new Error(`Failed to analyze ${realPath}:\n${e.message}`),
+          );
+          return;
+        }
       }
       this.analysisCache.set(realPath, analyzeResult);
     }
