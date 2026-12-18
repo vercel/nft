@@ -1,14 +1,35 @@
 import type { Stats } from 'fs';
+import type { FileHandle } from 'fs/promises';
 import { resolve } from 'path';
 import fs from 'graceful-fs';
 import { Sema } from 'async-sema';
 
+const fsOpen = fs.promises.open;
 const fsReadFile = fs.promises.readFile;
 const fsReadlink = fs.promises.readlink;
 const fsStat = fs.promises.stat;
+const OPEN_READ_FLAGS = fs.constants.O_RDONLY | (fs.constants.O_NONBLOCK || 0);
+
+export const BINARY_FILE = Symbol('BINARY_FILE');
+const BINARY_PROBE_BYTES = 4096;
+
+export function isBinaryContent(content: Buffer | string): boolean {
+  if (Buffer.isBuffer(content)) {
+    return content.subarray(0, BINARY_PROBE_BYTES).includes(0);
+  }
+  const nulIndex = content.slice(0, BINARY_PROBE_BYTES).indexOf('\0');
+  if (nulIndex === -1) return false;
+  return (
+    Buffer.byteLength(content.slice(0, nulIndex), 'utf8') < BINARY_PROBE_BYTES
+  );
+}
 
 export class CachedFileSystem {
   private fileCache: Map<string, Promise<string | null>>;
+  private textFileCache: Map<
+    string,
+    Promise<string | null | typeof BINARY_FILE>
+  >;
   private statCache: Map<string, Promise<Stats | null>>;
   private symlinkCache: Map<string, Promise<string | null>>;
   private fileIOQueue: Sema;
@@ -26,6 +47,7 @@ export class CachedFileSystem {
   }) {
     this.fileIOQueue = new Sema(fileIOConcurrency);
     this.fileCache = cache?.fileCache ?? new Map();
+    this.textFileCache = new Map();
     this.statCache = cache?.statCache ?? new Map();
     this.symlinkCache = cache?.symlinkCache ?? new Map();
 
@@ -56,6 +78,46 @@ export class CachedFileSystem {
     this.fileCache.set(path, readFilePromise);
 
     return readFilePromise;
+  }
+
+  async readTextFile(
+    path: string,
+  ): Promise<string | null | typeof BINARY_FILE> {
+    const cached = this.fileCache.get(path);
+    if (cached !== undefined) {
+      const content = await cached;
+      if (content !== null && isBinaryContent(content)) {
+        return BINARY_FILE;
+      }
+      return content;
+    }
+
+    const pending = this.textFileCache.get(path);
+    if (pending !== undefined) return pending;
+
+    const readPromise = this._readTextFile(path);
+    this.textFileCache.set(path, readPromise);
+
+    return readPromise;
+  }
+
+  private async _readTextFile(
+    path: string,
+  ): Promise<string | null | typeof BINARY_FILE> {
+    const stats = await this.stat(path);
+    if (stats === null || stats.isDirectory()) {
+      this.fileCache.set(path, Promise.resolve(null));
+      return null;
+    }
+    if (!stats.isFile()) {
+      return BINARY_FILE;
+    }
+
+    const result = await this.executeFileIO(path, this._internalReadTextFile);
+    if (result !== BINARY_FILE) {
+      this.fileCache.set(path, Promise.resolve(result));
+    }
+    return result;
   }
 
   async stat(path: string): Promise<Stats | null> {
@@ -91,6 +153,46 @@ export class CachedFileSystem {
         return null;
       }
       throw e;
+    }
+  }
+
+  private async _internalReadTextFile(
+    path: string,
+  ): Promise<string | null | typeof BINARY_FILE> {
+    let fh: FileHandle | undefined;
+    try {
+      fh = await fsOpen(path, OPEN_READ_FLAGS);
+      const probe = Buffer.allocUnsafe(BINARY_PROBE_BYTES);
+      let probeBytes = 0;
+      while (probeBytes < BINARY_PROBE_BYTES) {
+        const { bytesRead } = await fh.read(
+          probe,
+          probeBytes,
+          BINARY_PROBE_BYTES - probeBytes,
+          null,
+        );
+        if (bytesRead === 0) break;
+        probeBytes += bytesRead;
+      }
+      const probeSlice = probe.subarray(0, probeBytes);
+      if (probeSlice.includes(0)) {
+        return BINARY_FILE;
+      }
+      if (probeBytes < BINARY_PROBE_BYTES) {
+        return probeSlice.toString('utf8');
+      }
+      const rest = await fh.readFile();
+      if (rest.length === 0) {
+        return probeSlice.toString('utf8');
+      }
+      return Buffer.concat([probeSlice, rest]).toString('utf8');
+    } catch (e: any) {
+      if (e.code === 'ENOENT' || e.code === 'EISDIR') {
+        return null;
+      }
+      throw e;
+    } finally {
+      await fh?.close();
     }
   }
 
