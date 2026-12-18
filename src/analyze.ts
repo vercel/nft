@@ -440,6 +440,7 @@ export default async function analyze(
 
   let ast: Node;
   let isESM = false;
+  let scriptError: Error | undefined;
 
   try {
     ast = acorn.parse(code, {
@@ -450,8 +451,10 @@ export default async function analyze(
   } catch (e: any) {
     const isModule = e && e.message && e.message.includes('sourceType: module');
     if (!isModule) {
-      job.warnings.add(
-        new Error(`Failed to parse ${id} as script:\n${e && e.message}`),
+      // only reported if the module parse below fails too, since valid ESM
+      // without import/export statements (top-level await, import.meta) fails here
+      scriptError = new Error(
+        `Failed to parse ${id} as script:\n${e && e.message}`,
       );
     }
   }
@@ -465,6 +468,7 @@ export default async function analyze(
       });
       isESM = true;
     } catch (e: any) {
+      if (scriptError) job.warnings.add(scriptError);
       job.warnings.add(
         new Error(`Failed to parse ${id} as module:\n${e && e.message}`),
       );

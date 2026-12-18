@@ -304,7 +304,7 @@ for (const { testName, isRoot } of unitTests) {
           'asset',
         ]);
       }
-      if (testName === 'pkg-main-html') {
+      if (testName === 'pkg-main-html' || testName === 'esm-no-import-export') {
         expect([...warnings]).toEqual([]);
       }
       let sortedFileList = [...fileList].sort();
