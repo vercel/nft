@@ -14,7 +14,10 @@ export async function glob(
   { dot = false }: { dot?: boolean } = {},
 ): Promise<string[]> {
   const files = await tinyGlob(pattern.replace(/^\/+/, ''), {
-    cwd: dir,
+    // Ensure we always have a trailing / so stuff like '' becomes '/' and
+    // 'C:' becomes 'C:/'. If `dir` already has one, it becomes `{dir}//` but
+    // that's fine since tg normalises
+    cwd: dir + '/',
     absolute: true,
     dot,
     caseSensitiveMatch,
