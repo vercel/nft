@@ -300,6 +300,24 @@ function replaceWildcards(patternPath: string): string {
 }
 
 /**
+ * Collapses multiple wildcards, like `a*b*c` into `a*c`, keeping the first
+ * and last. Matches more files but avoids expensive/catastrophic globbing
+ */
+function collapseWildcards(patternPath: string): string {
+  return patternPath
+    .split(path.posix.sep)
+    .map((segment) => {
+      const first = segment.indexOf(WILDCARD);
+      if (first === -1) return segment;
+      const last = segment.lastIndexOf(WILDCARD);
+      const second = segment.indexOf(WILDCARD, first + 1);
+      if (second === -1 || second === last) return segment;
+      return segment.slice(0, first + 1) + segment.slice(last + 1);
+    })
+    .join(path.posix.sep);
+}
+
+/**
  * Escapes glob syntax in a path.
  */
 function escapeGlobPath(patternPath: string): string {
@@ -429,7 +447,7 @@ export default async function analyze(
       replaceWildcards(patternPath).replace(repeatGlobRegEx, '/**/*') ||
       '/**/*';
     const globPattern =
-      replaceWildcards(escapeGlobPath(patternPath)).replace(
+      replaceWildcards(collapseWildcards(escapeGlobPath(patternPath))).replace(
         repeatGlobRegEx,
         '/**/*',
       ) || '/**/*';
@@ -642,7 +660,9 @@ export default async function analyze(
 
     const patternPath = wildcardRequire.slice(dirIndex);
     let wildcardPattern = replaceWildcards(patternPath) || '/**/*';
-    let globPattern = replaceWildcards(escapeGlobPath(patternPath)) || '/**/*';
+    let globPattern =
+      replaceWildcards(collapseWildcards(escapeGlobPath(patternPath))) ||
+      '/**/*';
 
     if (!wildcardPattern.endsWith('*')) {
       const extPattern =
