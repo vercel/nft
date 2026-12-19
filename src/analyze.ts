@@ -11,7 +11,8 @@ import {
 import { Parser } from 'acorn';
 import bindings from 'bindings';
 import { isIdentifierRead, isLoop, isVarLoop } from './utils/ast-helpers';
-import { glob } from 'glob';
+import { escapePath } from 'tinyglobby';
+import { glob } from './utils/glob';
 import { getPackageBase } from './utils/get-package-base';
 import { pregyp, nbind } from './utils/binary-locators';
 import {
@@ -289,6 +290,43 @@ function isAbsolutePathOrUrl(str: any): boolean {
 const BOUND_REQUIRE = Symbol();
 const repeatGlobRegEx = /([\/\\]\*\*[\/\\]\*)+/g;
 
+/**
+ * Replaces wildcard markers with globs.
+ */
+function replaceWildcards(patternPath: string): string {
+  return patternPath.replace(wildcardRegEx, (_match, index) =>
+    patternPath[index - 1] === path.posix.sep ? '**/*' : '*',
+  );
+}
+
+/**
+ * Collapses multiple wildcards, like `a*b*c` into `a*c`, keeping the first
+ * and last. Matches more files but avoids expensive/catastrophic globbing
+ */
+function collapseWildcards(patternPath: string): string {
+  return patternPath
+    .split(path.posix.sep)
+    .map((segment) => {
+      const first = segment.indexOf(WILDCARD);
+      if (first === -1) return segment;
+      const last = segment.lastIndexOf(WILDCARD);
+      const second = segment.indexOf(WILDCARD, first + 1);
+      if (second === -1 || second === last) return segment;
+      return segment.slice(0, first + 1) + segment.slice(last + 1);
+    })
+    .join(path.posix.sep);
+}
+
+/**
+ * Escapes glob syntax in a path.
+ */
+function escapeGlobPath(patternPath: string): string {
+  const rest = patternPath.replace(/^\/+/, '');
+  return (
+    patternPath.slice(0, patternPath.length - rest.length) + escapePath(rest)
+  );
+}
+
 export interface AnalyzeResult {
   assets: Set<string>;
   // Resolved with the "require" condition. Mostly specifiers loaded with
@@ -406,23 +444,20 @@ export default async function analyze(
     const assetDirPath = wildcardPath.substring(0, dirIndex);
     const patternPath = wildcardPath.slice(dirIndex);
     const wildcardPattern =
-      patternPath
-        .replace(wildcardRegEx, (_match, index) => {
-          return patternPath[index - 1] === path.posix.sep ? '**/*' : '*';
-        })
-        .replace(repeatGlobRegEx, '/**/*') || '/**/*';
+      replaceWildcards(patternPath).replace(repeatGlobRegEx, '/**/*') ||
+      '/**/*';
+    const globPattern =
+      replaceWildcards(collapseWildcards(escapeGlobPath(patternPath))).replace(
+        repeatGlobRegEx,
+        '/**/*',
+      ) || '/**/*';
 
     if (job.ignoreFn(path.relative(job.base, assetDirPath + wildcardPattern)))
       return;
 
     assetEmissionPromises = assetEmissionPromises.then(async () => {
-      if (job.log) console.log('Globbing ' + assetDirPath + wildcardPattern);
-      const files = await glob(assetDirPath + wildcardPattern, {
-        mark: true,
-        ignore: assetDirPath + '/**/node_modules/**/*',
-        dot: true,
-        nodir: true,
-      });
+      if (job.log) console.log('Globbing ' + assetDirPath + globPattern);
+      const files = await glob(assetDirPath, globPattern, { dot: true });
       files
         .filter(
           (name) =>
@@ -624,14 +659,17 @@ export default async function analyze(
     const wildcardDirPath = wildcardRequire.substring(0, dirIndex);
 
     const patternPath = wildcardRequire.slice(dirIndex);
-    let wildcardPattern =
-      patternPath.replace(wildcardRegEx, (_match, index) => {
-        return patternPath[index - 1] === path.posix.sep ? '**/*' : '*';
-      }) || '/**/*';
+    let wildcardPattern = replaceWildcards(patternPath) || '/**/*';
+    let globPattern =
+      replaceWildcards(collapseWildcards(escapeGlobPath(patternPath))) ||
+      '/**/*';
 
-    if (!wildcardPattern.endsWith('*'))
-      wildcardPattern +=
+    if (!wildcardPattern.endsWith('*')) {
+      const extPattern =
         '?(' + (job.ts ? '.ts|.tsx|' : '') + '.js|.json|.node)';
+      wildcardPattern += extPattern;
+      globPattern += extPattern;
+    }
 
     if (
       job.ignoreFn(path.relative(job.base, wildcardDirPath + wildcardPattern))
@@ -639,12 +677,8 @@ export default async function analyze(
       return;
 
     assetEmissionPromises = assetEmissionPromises.then(async () => {
-      if (job.log) console.log('Globbing ' + wildcardDirPath + wildcardPattern);
-      const files = await glob(wildcardDirPath + wildcardPattern, {
-        mark: true,
-        ignore: wildcardDirPath + '/**/node_modules/**/*',
-        nodir: true,
-      });
+      if (job.log) console.log('Globbing ' + wildcardDirPath + globPattern);
+      const files = await glob(wildcardDirPath, globPattern);
       files
         .filter(
           (name) =>

@@ -1,6 +1,6 @@
 import os from 'os';
 import path from 'path';
-import { glob } from 'glob';
+import { glob } from './glob';
 import { getPackageBase } from './get-package-base';
 import { Job } from '../node-file-trace';
 
@@ -23,12 +23,9 @@ export async function sharedLibEmit(p: string, job: Job) {
   if (!pkgPath) return;
 
   const files = await glob(
-    pkgPath.replaceAll(path.sep, path.posix.sep) + sharedlibGlob,
-    {
-      ignore:
-        pkgPath.replaceAll(path.sep, path.posix.sep) + '/**/node_modules/**/*',
-      dot: true,
-    },
+    pkgPath.replaceAll(path.sep, path.posix.sep),
+    sharedlibGlob,
+    { dot: true },
   );
   await Promise.all(files.map((file) => job.emitFile(file, 'sharedlib', p)));
 }
