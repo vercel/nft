@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "declaration": true,
+    "allowJs": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "incremental": true,
@@ -14,6 +15,7 @@
     "noUnusedParameters": true,
     "noImplicitThis": true,
     "outDir": "out",
+    "resolveJsonModule": true,
     "target": "es2023",
     "types": ["node"],
     "skipLibCheck": true,

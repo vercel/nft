@@ -11,3 +11,4 @@ test/unit
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+src/utils/pregyp

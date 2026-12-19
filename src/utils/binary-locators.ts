@@ -2,12 +2,21 @@ import path from 'path';
 import fs from 'graceful-fs';
 
 // pregyp
-const versioning = require('@mapbox/node-pre-gyp/lib/util/versioning.js');
-const napi = require('@mapbox/node-pre-gyp/lib/util/napi.js');
+const versioning = require('./pregyp/versioning.js');
+const napi = require('./pregyp/napi.js');
 const pregypFind = (package_json_path: string, opts: any) => {
   const package_json = JSON.parse(
     fs.readFileSync(package_json_path).toString(),
   );
+  // As node-pre-gyp does: a package may declare a staging and a production host
+  // instead of `binary.host`, which validate_config requires.
+  const binary = package_json.binary;
+  if (binary && !binary.host && binary.staging_host && binary.production_host) {
+    binary.host =
+      process.env.node_pre_gyp_s3_host === 'staging'
+        ? binary.staging_host
+        : binary.production_host;
+  }
   versioning.validate_config(package_json, opts);
   var napi_build_version;
   if (napi.get_napi_build_versions(package_json, opts)) {

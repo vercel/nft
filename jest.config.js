@@ -1,7 +1,8 @@
 const nodeVersion = parseInt(process.versions.node.split('.')[0], 10);
 
 module.exports = {
-  collectCoverageFrom: ['out/**/*.js'],
+  // out/utils/pregyp is third-party code copied from node-pre-gyp
+  collectCoverageFrom: ['out/**/*.js', '!out/utils/pregyp/**'],
   coverageReporters: ['html', 'lcov'],
   coverageThreshold: {
     global: {

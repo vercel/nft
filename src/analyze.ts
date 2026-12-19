@@ -24,7 +24,6 @@ import resolve from './resolve-dependency.js';
 //@ts-ignore
 import nodeGypBuild from 'node-gyp-build';
 //@ts-ignore
-import mapboxPregyp from '@mapbox/node-pre-gyp';
 import { Job } from './node-file-trace';
 import { fileURLToPath, pathToFileURL, URL } from 'url';
 
@@ -177,10 +176,7 @@ const staticModules = Object.assign(Object.create(null), {
     default: url,
     ...url,
   },
-  '@mapbox/node-pre-gyp': {
-    default: mapboxPregyp,
-    ...mapboxPregyp,
-  },
+  '@mapbox/node-pre-gyp': pregyp,
   'node-pre-gyp': pregyp,
   'node-pre-gyp/lib/pre-binding': pregyp,
   'node-pre-gyp/lib/pre-binding.js': pregyp,
