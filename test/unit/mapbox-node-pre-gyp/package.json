@@ -1,0 +1,11 @@
+{
+  "name": "native-addon",
+  "version": "1.0.0",
+  "main": "input.js",
+  "binary": {
+    "module_name": "native",
+    "module_path": "./lib/binding/",
+    "host": "https://example.com/",
+    "package_name": "native.tar.gz"
+  }
+}
