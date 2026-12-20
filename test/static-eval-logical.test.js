@@ -2,6 +2,8 @@ const { parseExpressionAt } = require('acorn');
 const { evaluate } = require('../out/utils/static-eval');
 
 it.each([
+  ["null ?? (unknown ? 'a' : 'b')", 'a', 'b'],
+  ["(flag ? null : null) ?? (unknown ? 'a' : 'b')", 'a', 'b'],
   ["false || (unknown ? 'a' : 'b')", 'a', 'b'],
   ["'' || (unknown ? 'a' : 'b')", 'a', 'b'],
   ["'fallback' || (unknown ? 'a' : 'b')", 'fallback', 'fallback'],
@@ -13,5 +15,30 @@ it.each([
     test: ast.right.test,
     ifTrue,
     else: otherwise,
+  });
+});
+
+it.each([
+  ["null ?? './fallback'", './fallback'],
+  ["'' ?? './fallback'", ''],
+  ['false ?? unknown', false],
+  ['0 ?? 1', 0],
+])(
+  'evaluates %s without falling back on falsy values',
+  async (expression, value) => {
+    const ast = parseExpressionAt(expression, 0, { ecmaVersion: 2020 });
+    await expect(evaluate(ast)).resolves.toEqual({ value });
+  },
+);
+
+it.each([
+  "(unknown ? null : './b') ?? './a'",
+  "(unknown ? './a' : './b') ?? fallback",
+])('coalesces the branches of %s independently', async (expression) => {
+  const ast = parseExpressionAt(expression, 0, { ecmaVersion: 2020 });
+  await expect(evaluate(ast)).resolves.toEqual({
+    test: ast.left.test,
+    ifTrue: './a',
+    else: './b',
   });
 });

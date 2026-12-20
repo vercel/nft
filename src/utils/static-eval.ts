@@ -136,6 +136,12 @@ const visitors: Record<
 
     if (!l && op !== '+') return;
 
+    if (op === '??' && l) {
+      if ('value' in l) return l.value == null ? walk(node.right) : l;
+      if (l.ifTrue != null && l.else != null) return l;
+      if (l.ifTrue == null && l.else == null) return walk(node.right);
+    }
+
     let r = await walk(node.right);
 
     if (!l && !r) return;
@@ -207,6 +213,8 @@ const visitors: Record<
         return { test: l.test, ifTrue: l.ifTrue && v, else: l.else && v };
       if (op === '||')
         return { test: l.test, ifTrue: l.ifTrue || v, else: l.else || v };
+      if (op === '??')
+        return { test: l.test, ifTrue: l.ifTrue ?? v, else: l.else ?? v };
     } else if ('test' in r && 'value' in l) {
       const v: any = l.value;
       if (op === '==')
