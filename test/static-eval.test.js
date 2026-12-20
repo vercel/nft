@@ -20,6 +20,24 @@ it('traces a file with a long string concatenation', async () => {
   }
 });
 
+it('traces both module paths when one branch needs a nullish fallback', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nft-static-eval-'));
+  try {
+    fs.writeFileSync(
+      path.join(dir, 'index.js'),
+      `const file = (process.env.USE_A ? null : './b') ?? './a'; require(file);`,
+    );
+    fs.writeFileSync(path.join(dir, 'a.js'), '');
+    fs.writeFileSync(path.join(dir, 'b.js'), '');
+    const { fileList } = await nodeFileTrace([path.join(dir, 'index.js')], {
+      base: dir,
+    });
+    expect([...fileList].sort()).toEqual(['a.js', 'b.js', 'index.js']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 it('traces a file with many chained concat calls', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nft-static-eval-'));
   try {
