@@ -1,0 +1,13 @@
+[
+  "package.json",
+  "test/unit/module-create-require-dynamic/input.js",
+  "test/unit/module-create-require-dynamic/sub/alternate.cjs",
+  "test/unit/module-create-require-dynamic/sub/consequent.cjs",
+  "test/unit/module-create-require-dynamic/sub/constant.cjs",
+  "test/unit/module-create-require-dynamic/sub/extra-argument.cjs",
+  "test/unit/module-create-require-dynamic/sub/fallback.cjs",
+  "test/unit/module-create-require-dynamic/sub/first.cjs",
+  "test/unit/module-create-require-dynamic/sub/locales/de.cjs",
+  "test/unit/module-create-require-dynamic/sub/locales/en.cjs",
+  "test/unit/module-create-require-dynamic/sub/second.cjs"
+]

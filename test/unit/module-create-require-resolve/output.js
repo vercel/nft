@@ -1,0 +1,10 @@
+[
+  "package.json",
+  "test/unit/module-create-require-resolve/data.json",
+  "test/unit/module-create-require-resolve/de.cjs",
+  "test/unit/module-create-require-resolve/en.cjs",
+  "test/unit/module-create-require-resolve/file.cjs",
+  "test/unit/module-create-require-resolve/input.js",
+  "test/unit/module-create-require-resolve/node_modules/dep/index.cjs",
+  "test/unit/module-create-require-resolve/node_modules/dep/package.json"
+]
