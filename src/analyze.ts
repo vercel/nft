@@ -287,6 +287,8 @@ function isAbsolutePathOrUrl(str: any): boolean {
 }
 
 const BOUND_REQUIRE = Symbol();
+// a require function returned by module.createRequire, or its resolve method
+const CREATED_REQUIRE = Symbol();
 const repeatGlobRegEx = /([\/\\]\*\*[\/\\]\*)+/g;
 
 export interface AnalyzeResult {
@@ -526,7 +528,7 @@ export default async function analyze(
     if (
       name === 'require' &&
       'value' in value &&
-      value.value !== BOUND_REQUIRE
+      value.value !== CREATED_REQUIRE
     ) {
       return;
     }
@@ -874,6 +876,19 @@ export default async function analyze(
           return;
         } else if (
           node.callee.type === 'MemberExpression' &&
+          node.callee.object.type === 'Identifier' &&
+          (getKnownBinding(node.callee.object.name) as StaticValue | undefined)
+            ?.value === CREATED_REQUIRE &&
+          node.callee.property.type === 'Identifier' &&
+          !node.callee.computed &&
+          node.callee.property.name === 'resolve' &&
+          node.arguments.length
+        ) {
+          // const req = module.createRequire(...); req.resolve('./file.js')
+          await processRequireArg(node.arguments[0]);
+          return;
+        } else if (
+          node.callee.type === 'MemberExpression' &&
           node.callee.object.type === 'MetaProperty' &&
           node.callee.object.meta.name === 'import' &&
           node.callee.object.property.name === 'meta' &&
@@ -918,11 +933,29 @@ export default async function analyze(
             // const require = module.createRequire(...) in any spelling:
             // namespace, default or named import under any local name
             case CREATE_REQUIRE:
-              if (
-                parent.type === 'VariableDeclarator' &&
-                parent.id.type === 'Identifier'
-              ) {
-                setKnownBinding(parent.id.name, { value: BOUND_REQUIRE });
+              if (parent.type !== 'VariableDeclarator') break;
+              if (parent.id.type === 'Identifier') {
+                setKnownBinding(parent.id.name, { value: CREATED_REQUIRE });
+              }
+              // const { resolve } = module.createRequire(...)
+              else if (parent.id.type === 'ObjectPattern') {
+                for (const prop of parent.id.properties) {
+                  if (
+                    prop.type === 'Property' &&
+                    !prop.computed &&
+                    prop.key.type === 'Identifier' &&
+                    prop.key.name === 'resolve' &&
+                    prop.value.type === 'Identifier'
+                  )
+                    setKnownBinding(prop.value.name, {
+                      value: CREATED_REQUIRE,
+                    });
+                }
+              }
+              break;
+            case CREATED_REQUIRE:
+              if (node.arguments.length) {
+                await processRequireArg(node.arguments[0]);
               }
               break;
             // customRequireWrapper('...')
