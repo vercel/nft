@@ -85,6 +85,7 @@ export class Job {
   public esmFileList: Set<string>;
   public processed: Set<string>;
   private readonly processedDepth?: Map<string, number>;
+  private warnedResolutions?: Set<string>;
   public warnings: Set<Error>;
   public reasons: NodeFileTraceReasons = new Map();
   private cachedFileSystem: CachedFileSystem;
@@ -237,6 +238,13 @@ export class Job {
     }
 
     if (error) {
+      // A shorter path can repeat the same failed lookup.
+      if (this.processedDepth) {
+        this.warnedResolutions ??= new Set();
+        const key = JSON.stringify([path, dep, cjsResolve, error.message]);
+        if (this.warnedResolutions.has(key)) return;
+        this.warnedResolutions.add(key);
+      }
       this.warnings.add(
         new Error(`Failed to resolve dependency "${dep}":\n${error?.message}`),
       );
