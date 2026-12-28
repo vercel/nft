@@ -1,0 +1,12 @@
+[
+  "node_modules/bindings/bindings.js",
+  "node_modules/bindings/package.json",
+  "node_modules/file-uri-to-path/index.js",
+  "node_modules/file-uri-to-path/package.json",
+  "package.json",
+  "test/unit/bindings-symlink/input.js",
+  "test/unit/bindings-symlink/node_modules/addon/build/Release/addon.node",
+  "test/unit/bindings-symlink/node_modules/addon/index.js",
+  "test/unit/bindings-symlink/node_modules/addon/package.json",
+  "test/unit/bindings-symlink/node_modules/addon/prebuilt/addon.node"
+]

@@ -1,0 +1,11 @@
+[
+  "node_modules/bindings/bindings.js",
+  "node_modules/bindings/package.json",
+  "node_modules/file-uri-to-path/index.js",
+  "node_modules/file-uri-to-path/package.json",
+  "package.json",
+  "test/unit/bindings-try/input.js",
+  "test/unit/bindings-try/node_modules/addon/cpp/build/Release/addon.node",
+  "test/unit/bindings-try/node_modules/addon/index.js",
+  "test/unit/bindings-try/node_modules/addon/package.json"
+]

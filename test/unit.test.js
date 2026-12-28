@@ -30,6 +30,7 @@ const skipOnWindows = [
   'yarn-workspaces-base-root',
   'yarn-workspace-esm',
   'asset-symlink',
+  'bindings-symlink',
   'require-symlink',
 ];
 const skipOnMac = [
