@@ -1,5 +1,3 @@
-allowBuilds:
-  '@vercel/git-hooks': false
 minimumReleaseAge: 2880
 minimumReleaseAgeExclude:
   - glob
