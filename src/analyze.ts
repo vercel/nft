@@ -1,3 +1,5 @@
+import { realpathSync } from 'fs';
+import { createRequire } from 'module';
 import path from 'path';
 import { AsyncHandler, asyncWalk } from 'estree-walker';
 import { attachScopes, type AttachedScope } from '@rollup/pluginutils';
@@ -68,13 +70,24 @@ const acorn = Parser.extend(
 import os from 'os';
 import url from 'url';
 import { handleWrappers } from './utils/wrappers';
-import resolveFrom from 'resolve-from';
 import {
   ConditionalValue,
   EvaluatedValue,
   StaticValue,
   Ast,
 } from './utils/types';
+
+function resolveFrom(dir: string, specifier: string) {
+  if (typeof dir !== 'string') throw new TypeError('Expected a directory path');
+  // Match resolve-from's lookup base, including symlinks and missing directories.
+  try {
+    dir = realpathSync(dir);
+  } catch (e: any) {
+    if (e.code !== 'ENOENT') throw e;
+    dir = path.resolve(dir);
+  }
+  return createRequire(path.join(dir, 'noop.js')).resolve(specifier);
+}
 
 const staticProcess = {
   cwd: () => {
