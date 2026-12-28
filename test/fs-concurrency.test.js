@@ -2,8 +2,8 @@
 
 const pendingReads = [];
 
-jest.mock('graceful-fs', () => {
-  const original = jest.requireActual('graceful-fs');
+jest.mock('fs', () => {
+  const original = jest.requireActual('fs');
   return {
     ...original,
     promises: {
@@ -18,7 +18,7 @@ jest.mock('graceful-fs', () => {
   };
 });
 
-const gracefulFS = require('graceful-fs');
+const fs = require('fs');
 const { CachedFileSystem } = require('../out/fs');
 
 const flushMicrotasks = () => new Promise((r) => setImmediate(r));
@@ -26,7 +26,7 @@ const flushMicrotasks = () => new Promise((r) => setImmediate(r));
 describe('CachedFileSystem concurrency limit', () => {
   beforeEach(() => {
     pendingReads.length = 0;
-    gracefulFS.promises.readFile.mockClear();
+    fs.promises.readFile.mockClear();
   });
 
   it('serializes file IO when fileIOConcurrency is 1', async () => {
@@ -38,13 +38,13 @@ describe('CachedFileSystem concurrency limit', () => {
     await flushMicrotasks();
     await flushMicrotasks();
 
-    expect(gracefulFS.promises.readFile).toHaveBeenCalledTimes(1);
+    expect(fs.promises.readFile).toHaveBeenCalledTimes(1);
 
     pendingReads[0]();
     await a;
     await flushMicrotasks();
 
-    expect(gracefulFS.promises.readFile).toHaveBeenCalledTimes(2);
+    expect(fs.promises.readFile).toHaveBeenCalledTimes(2);
 
     pendingReads[1]();
     await b;

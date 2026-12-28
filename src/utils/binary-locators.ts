@@ -1,5 +1,5 @@
 import path from 'path';
-import fs from 'graceful-fs';
+import fs from 'fs';
 
 // pregyp
 const versioning = require('@mapbox/node-pre-gyp/lib/util/versioning.js');

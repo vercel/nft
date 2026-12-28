@@ -1,8 +1,7 @@
 import { resolve, dirname, relative } from 'path';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import resolveDependency from '../resolve-dependency';
 import { getPackageName } from './get-package-base';
-import { readFileSync } from 'graceful-fs';
 import { Job } from '../node-file-trace';
 import { Ast } from './types';
 type Node = Ast['body'][0];
