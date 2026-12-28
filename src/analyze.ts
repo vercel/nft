@@ -9,11 +9,10 @@ import {
   wildcardRegEx,
 } from './utils/static-eval';
 import { Parser } from 'acorn';
-import bindings from 'bindings';
 import { isIdentifierRead, isLoop, isVarLoop } from './utils/ast-helpers';
 import { glob } from 'glob';
 import { getPackageBase } from './utils/get-package-base';
-import { pregyp, nbind } from './utils/binary-locators';
+import { bindings, pregyp, nbind } from './utils/binary-locators';
 import {
   normalizeDefaultRequire,
   normalizeWildcardRequire,
@@ -944,18 +943,15 @@ export default async function analyze(
                   node.arguments[0],
                   false,
                 );
-                if (arg && 'value' in arg && arg.value) {
-                  let opts: any;
-                  if (typeof arg.value === 'object') opts = arg.value;
-                  else if (typeof arg.value === 'string')
-                    opts = { bindings: arg.value };
-                  if (!opts.path) {
-                    opts.path = true;
-                  }
-                  opts.module_root = pkgBase;
+                if (pkgBase && arg && 'value' in arg && arg.value) {
                   let resolved;
                   try {
-                    resolved = bindings(opts);
+                    resolved = bindings(
+                      pkgBase,
+                      typeof arg.value === 'object'
+                        ? arg.value
+                        : { bindings: arg.value },
+                    );
                   } catch (e) {}
                   if (resolved) {
                     staticChildValue = { value: resolved };

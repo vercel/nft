@@ -20,27 +20,58 @@ const pregypFind = (package_json_path: string, opts: any) => {
 };
 export const pregyp = { default: { find: pregypFind }, find: pregypFind };
 
+// bindings
+// Adapted from bindings.js
+const bindingsDefaults: Record<string, any> = {
+  compiled: process.env['NODE_BINDINGS_COMPILED_DIR'] || 'compiled',
+  platform: process.platform,
+  arch: process.arch,
+  nodePreGyp: `node-v${process.versions.modules}-${process.platform}-${process.arch}`,
+  version: process.versions.node,
+  bindings: 'bindings.node',
+  try: [
+    ['module_root', 'build', 'bindings'],
+    ['module_root', 'build', 'Debug', 'bindings'],
+    ['module_root', 'build', 'Release', 'bindings'],
+    ['module_root', 'out', 'Debug', 'bindings'],
+    ['module_root', 'Debug', 'bindings'],
+    ['module_root', 'out', 'Release', 'bindings'],
+    ['module_root', 'Release', 'bindings'],
+    ['module_root', 'build', 'default', 'bindings'],
+    ['module_root', 'compiled', 'version', 'platform', 'arch', 'bindings'],
+    ['module_root', 'addon-build', 'release', 'install-root', 'bindings'],
+    ['module_root', 'addon-build', 'debug', 'install-root', 'bindings'],
+    ['module_root', 'addon-build', 'default', 'install-root', 'bindings'],
+    ['module_root', 'lib', 'binding', 'nodePreGyp', 'bindings'],
+  ],
+};
+function makeBindingsPathList(opts: Record<string, any>): string[][] {
+  return opts.try.map((parts: string[]) =>
+    parts.map((part) => opts[part] || part),
+  );
+}
+export function bindings(root: string, options: Record<string, any>) {
+  const opts: Record<string, any> = {
+    ...bindingsDefaults,
+    ...options,
+    module_root: root,
+  };
+  if (path.extname(opts.bindings) !== '.node') opts.bindings += '.node';
+  return makeBindingsPathList(opts)
+    .map((parts) => path.join(...parts))
+    .find((file) => fs.existsSync(file));
+}
+
 // nbind
 // Adapted from nbind.js
 function makeModulePathList(root: string, name: string) {
   return [
     [root, name],
-    [root, 'build', name],
-    [root, 'build', 'Debug', name],
-    [root, 'build', 'Release', name],
-    [root, 'out', 'Debug', name],
-    [root, 'Debug', name],
-    [root, 'out', 'Release', name],
-    [root, 'Release', name],
-    [root, 'build', 'default', name],
-    [
-      root,
-      process.env['NODE_BINDINGS_COMPILED_DIR'] || 'compiled',
-      process.versions.node,
-      process.platform,
-      process.arch,
-      name,
-    ],
+    ...makeBindingsPathList({
+      ...bindingsDefaults,
+      module_root: root,
+      bindings: name,
+    }),
   ];
 }
 type Spec = { ext: string; name: string; type: string; path?: string };
