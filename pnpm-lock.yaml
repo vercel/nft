@@ -63,9 +63,6 @@ importers:
       '@types/picomatch':
         specifier: ^4.0.0
         version: 4.0.0
-      '@vercel/git-hooks':
-        specifier: ^1.0.0
-        version: 1.0.0
       '@vercel/style-guide':
         specifier: ^5.2.0
         version: 5.2.0(eslint@8.56.0)(jest@29.7.0(@types/node@25.7.0)(ts-node@10.9.2(@types/node@25.7.0)(typescript@5.7.2)))(prettier@3.2.5)(typescript@5.7.2)
@@ -668,9 +665,6 @@ packages:
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
-
-  '@vercel/git-hooks@1.0.0':
-    resolution: {integrity: sha512-OxDFAAdyiJ/H0b8zR9rFCu3BIb78LekBXOphOYG3snV4ULhKFX387pBPpqZ9HLiRTejBWBxYEahkw79tuIgdAA==}
 
   '@vercel/style-guide@5.2.0':
     resolution: {integrity: sha512-fNSKEaZvSkiBoF6XEefs8CcgAV9K9e+MbcsDZjUsktHycKdA0jvjAzQi1W/FzLS+Nr5zZ6oejCwq/97dHUKe0g==}
@@ -3450,8 +3444,6 @@ snapshots:
       eslint-visitor-keys: 3.4.3
 
   '@ungap/structured-clone@1.4.0': {}
-
-  '@vercel/git-hooks@1.0.0': {}
 
   '@vercel/style-guide@5.2.0(eslint@8.56.0)(jest@29.7.0(@types/node@25.7.0)(ts-node@10.9.2(@types/node@25.7.0)(typescript@5.7.2)))(prettier@3.2.5)(typescript@5.7.2)':
     dependencies:
