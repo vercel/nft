@@ -38,6 +38,36 @@ it('traces both module paths when one branch needs a nullish fallback', async ()
   }
 });
 
+it.each(['??', '||'])(
+  'traces a wildcard fallback stored in a conditional variable using %s',
+  async (operator) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nft-static-eval-'));
+    try {
+      const entry = path.join(dir, 'index.js');
+      fs.writeFileSync(
+        entry,
+        "const file = (process.env.USE_A ? null : './b') " +
+          operator +
+          ' `./${process.env.DIR}/a.js`; require(file);',
+      );
+      fs.mkdirSync(path.join(dir, 'sub'));
+      fs.writeFileSync(path.join(dir, 'sub', 'a.js'), '');
+      fs.writeFileSync(path.join(dir, 'b.js'), '');
+      const { fileList, warnings } = await nodeFileTrace([entry], {
+        base: dir,
+      });
+      expect([...fileList].sort()).toEqual([
+        'b.js',
+        'index.js',
+        path.join('sub', 'a.js'),
+      ]);
+      expect([...warnings]).toEqual([]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  },
+);
+
 it('traces a file with many chained concat calls', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nft-static-eval-'));
   try {
