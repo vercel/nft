@@ -1,12 +1,11 @@
 const fs = require('fs');
 const { join, relative } = require('path');
 const { nodeFileTrace } = require('../out/node-file-trace');
-const gracefulFS = require('graceful-fs');
 const analyze = require('../out/analyze.js').default;
 
-const stat = gracefulFS.promises.stat;
-const readlink = gracefulFS.promises.readlink;
-const readFile = gracefulFS.promises.readFile;
+const stat = fs.promises.stat;
+const readlink = fs.promises.readlink;
+const readFile = fs.promises.readFile;
 
 global._unit = true;
 
@@ -71,8 +70,8 @@ jest.mock('../out/analyze.js', () => {
   };
 });
 
-jest.mock('graceful-fs', () => {
-  const originalModule = jest.requireActual('graceful-fs');
+jest.mock('fs', () => {
+  const originalModule = jest.requireActual('fs');
 
   return {
     ...originalModule,

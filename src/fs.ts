@@ -1,6 +1,5 @@
-import type { Stats } from 'fs';
+import fs, { type Stats } from 'fs';
 import { resolve } from 'path';
-import fs from 'graceful-fs';
 import { Sema } from 'async-sema';
 
 const fsReadFile = fs.promises.readFile;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { join, dirname, relative, isAbsolute, sep } from 'path';
-import { promises, statSync, lstatSync } from 'graceful-fs';
+import { promises, statSync, lstatSync } from 'fs';
 const { copyFile, mkdir, rm } = promises;
 import { nodeFileTrace } from './node-file-trace';
 import { NodeFileTraceReasons } from './types';
