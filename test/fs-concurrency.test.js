@@ -49,4 +49,29 @@ describe('CachedFileSystem concurrency limit', () => {
     pendingReads[1]();
     await b;
   });
+
+  it('resumes queued reads in order when a read fails', async () => {
+    const fileSystem = new CachedFileSystem({ fileIOConcurrency: 2 });
+    const readFile = gracefulFS.promises.readFile;
+    const error = new Error('read failed');
+    readFile.mockRejectedValueOnce(error);
+
+    const a = fileSystem.readFile('/a');
+    const b = fileSystem.readFile('/b');
+    const c = fileSystem.readFile('/c');
+    const d = fileSystem.readFile('/d');
+
+    await expect(a).rejects.toBe(error);
+    await flushMicrotasks();
+    expect(readFile.mock.calls).toEqual([['/a'], ['/b'], ['/c']]);
+
+    pendingReads[1]();
+    await c;
+    await flushMicrotasks();
+    expect(readFile).toHaveBeenNthCalledWith(4, '/d');
+
+    pendingReads[0]();
+    pendingReads[2]();
+    await Promise.all([b, d]);
+  });
 });

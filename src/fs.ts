@@ -1,17 +1,23 @@
 import type { Stats } from 'fs';
 import { resolve } from 'path';
 import fs from 'graceful-fs';
-import { Sema } from 'async-sema';
 
 const fsReadFile = fs.promises.readFile;
 const fsReadlink = fs.promises.readlink;
 const fsStat = fs.promises.stat;
 
+interface PendingFileIO {
+  resume: () => void;
+  next?: PendingFileIO;
+}
+
 export class CachedFileSystem {
   private fileCache: Map<string, Promise<string | null>>;
   private statCache: Map<string, Promise<Stats | null>>;
   private symlinkCache: Map<string, Promise<string | null>>;
-  private fileIOQueue: Sema;
+  private availableSlots: number;
+  private firstPending?: PendingFileIO;
+  private lastPending?: PendingFileIO;
 
   constructor({
     cache,
@@ -24,7 +30,7 @@ export class CachedFileSystem {
     };
     fileIOConcurrency: number;
   }) {
-    this.fileIOQueue = new Sema(fileIOConcurrency);
+    this.availableSlots = fileIOConcurrency;
     this.fileCache = cache?.fileCache ?? new Map();
     this.statCache = cache?.statCache ?? new Map();
     this.symlinkCache = cache?.symlinkCache ?? new Map();
@@ -109,12 +115,28 @@ export class CachedFileSystem {
     path: string,
     fileIO: (path: string) => Promise<Return>,
   ): Promise<Return> {
-    await this.fileIOQueue.acquire();
+    if (this.availableSlots > 0) {
+      this.availableSlots--;
+    } else {
+      await new Promise<void>((resume) => {
+        const pending = { resume };
+        if (this.lastPending) this.lastPending.next = pending;
+        else this.firstPending = pending;
+        this.lastPending = pending;
+      });
+    }
 
     try {
       return await fileIO.call(this, path);
     } finally {
-      this.fileIOQueue.release();
+      // Hand the slot directly to the oldest waiter, even if the IO failed.
+      if (this.firstPending) {
+        this.firstPending.resume();
+        this.firstPending = this.firstPending.next;
+        if (!this.firstPending) this.lastPending = undefined;
+      } else {
+        this.availableSlots++;
+      }
     }
   }
 }

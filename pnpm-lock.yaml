@@ -20,9 +20,6 @@ importers:
       acorn-import-attributes:
         specifier: ^1.9.5
         version: 1.9.5(acorn@8.15.0)
-      async-sema:
-        specifier: ^3.1.1
-        version: 3.1.1
       bindings:
         specifier: ^1.4.0
         version: 1.5.0
@@ -805,9 +802,6 @@ packages:
 
   ast-types-flow@0.0.8:
     resolution: {integrity: sha512-OH/2E5Fg20h2aPrbe+QL8JZQFko0YZaF+j4mnQ7BGhfavO7OpSLa8a0y9sBwomHdSbkhTS8TQNayBfnW5DwbvQ==}
-
-  async-sema@3.1.1:
-    resolution: {integrity: sha512-tLRNUXati5MFePdAk8dw7Qt7DpxPB60ofAgn8WRhW6a2rcimZnYBP9oxHiv0OHy+Wz7kPMG+t4LGdt31+4EmGg==}
 
   asynciterator.prototype@1.0.0:
     resolution: {integrity: sha512-wwHYEIS0Q80f5mosx3L/dfG5t5rjEa9Ft51GTaNt862EnpyGHpgz2RkZvLPp1oF5TnAiTohkEKVEu8pQPJI7Vg==}
@@ -3618,8 +3612,6 @@ snapshots:
       is-shared-array-buffer: 1.0.2
 
   ast-types-flow@0.0.8: {}
-
-  async-sema@3.1.1: {}
 
   asynciterator.prototype@1.0.0:
     dependencies:
