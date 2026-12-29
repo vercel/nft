@@ -151,6 +151,17 @@ describe('module-sync exports resolution', () => {
       'wild-trailer-cjs.cjs',
       "require('pkg-wild/trailer/feature.js');\n",
     );
+    await write(
+      'node_modules/pkg-wild/sync/sync-only.js',
+      'export const v = "sync-only";\n',
+    );
+    await write(
+      'node_modules/pkg-wild/cjs/cjs-only.cjs',
+      'module.exports = { v: "cjs-only" };\n',
+    );
+    await write('wild-sync-only-cjs.cjs', "require('pkg-wild/sync-only');\n");
+    await write('wild-sync-only-esm.mjs', "import 'pkg-wild/sync-only';\n");
+    await write('wild-cjs-only-cjs.cjs', "require('pkg-wild/cjs-only');\n");
   });
 
   afterAll(async () => {
@@ -294,5 +305,32 @@ describe('module-sync exports resolution', () => {
         });
       },
     );
+
+    it('keeps valid module-sync target when wildcard fallback file is absent', async () => {
+      await withNodeVersion('20.20.2', async () => {
+        expect(await trace('wild-sync-only-cjs.cjs')).toEqual([
+          'node_modules/pkg-wild/package.json',
+          'node_modules/pkg-wild/sync/sync-only.js',
+          'wild-sync-only-cjs.cjs',
+        ]);
+        expect(await trace('wild-sync-only-esm.mjs')).toEqual([
+          'node_modules/pkg-wild/package.json',
+          'node_modules/pkg-wild/sync/sync-only.js',
+          'wild-sync-only-esm.mjs',
+        ]);
+      });
+    });
+
+    it('keeps valid fallback target when wildcard module-sync file is absent under moduleSyncCatchall', async () => {
+      await withNodeVersion('20.18.3', async () => {
+        expect(
+          await trace('wild-cjs-only-cjs.cjs', { moduleSyncCatchall: true }),
+        ).toEqual([
+          'node_modules/pkg-wild/cjs/cjs-only.cjs',
+          'node_modules/pkg-wild/package.json',
+          'wild-cjs-only-cjs.cjs',
+        ]);
+      });
+    });
   });
 });

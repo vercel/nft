@@ -301,15 +301,23 @@ async function validateAndResolvePaths(
   cjsResolve: boolean,
 ): Promise<string[]> {
   const validatedPaths: string[] = [];
-  for (const path of paths) {
+  for (let i = 0; i < paths.length; i++) {
+    const path = paths[i];
+    const isPrimary = i === 0;
     if (cjsResolve) {
       const resolved =
         (await resolveFile(path, parent, job)) ||
         (await resolveDir(path, parent, job));
-      if (!resolved) throw new NotFoundError(path, parent);
+      if (!resolved) {
+        if (isPrimary) throw new NotFoundError(path, parent);
+        continue;
+      }
       validatedPaths.push(resolved);
     } else {
-      if (!(await job.isFile(path))) throw new NotFoundError(path, parent);
+      if (!(await job.isFile(path))) {
+        if (isPrimary) throw new NotFoundError(path, parent);
+        continue;
+      }
       validatedPaths.push(path);
     }
   }
