@@ -85,7 +85,9 @@ function hasUnknownBranch(value: EvaluatedValue) {
   return (
     value &&
     'test' in value &&
-    (value.ifTrue === UNKNOWN || value.else === UNKNOWN)
+    (value.hasUnknownOverride ||
+      value.ifTrue === UNKNOWN ||
+      value.else === UNKNOWN)
   );
 }
 
@@ -157,16 +159,16 @@ const visitors: Record<
     if (!l && !r) return;
 
     if (!l) {
-      // A known module fallback remains possible, but the runtime override is
-      // unknown. Do not fold the entire expression to the fallback.
-      if (
-        op === '??' &&
-        this.computeBranches &&
-        r &&
-        'value' in r &&
-        typeof r.value === 'string'
-      ) {
-        return { test: node, ifTrue: UNKNOWN, else: r.value };
+      // Keep known module fallbacks for tracing without folding the override.
+      if (op === '??' && this.computeBranches && r) {
+        if ('value' in r && typeof r.value === 'string')
+          return { test: node, ifTrue: UNKNOWN, else: r.value };
+        if (
+          'test' in r &&
+          typeof r.ifTrue === 'string' &&
+          typeof r.else === 'string'
+        )
+          return { ...r, hasUnknownOverride: true };
       }
       // UNKNOWN + 'str' -> wildcard string value
       if (
@@ -535,7 +537,7 @@ const visitors: Record<
     const cls = await walk(node.callee);
     if (cls && 'value' in cls && cls.value === URL && node.arguments.length) {
       const arg = await walk(node.arguments[0]);
-      if (!arg) return undefined;
+      if (!arg || hasUnknownBranch(arg)) return undefined;
       let parent = null;
       if (node.arguments[1]) {
         parent = await walk(node.arguments[1]);

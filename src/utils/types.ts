@@ -10,6 +10,8 @@ export interface ConditionalValue {
   test: string | Node;
   ifTrue: any;
   else: any;
+  // Both branches are possible fallbacks of ??, but the override is unknown.
+  hasUnknownOverride?: boolean;
 }
 
 export type EvaluatedValue = StaticValue | ConditionalValue | undefined;

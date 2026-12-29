@@ -45,6 +45,10 @@ it.each([
   ],
   ["require(process.env.ENTRY ?? './a');", ['a.js', 'index.js']],
   [
+    "const file = process.env.ENTRY ?? (process.env.F ? './a' : './b'); require(file);",
+    ['a.js', 'b.js', 'index.js'],
+  ],
+  [
     "const file = process.env.ENTRY ?? './a'; const alias = file; require(alias);",
     ['a.js', 'index.js'],
   ],
@@ -53,6 +57,7 @@ it.each([
   try {
     fs.writeFileSync(path.join(dir, 'index.js'), code);
     fs.writeFileSync(path.join(dir, 'a.js'), '');
+    fs.writeFileSync(path.join(dir, 'b.js'), '');
     const { fileList, warnings } = await nodeFileTrace(
       [path.join(dir, 'index.js')],
       { base: dir },

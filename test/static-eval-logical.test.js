@@ -57,3 +57,19 @@ it('retains the possible fallback without folding an unknown override', async ()
   });
   await expect(evaluate(comparison)).resolves.toBeUndefined();
 });
+
+it('keeps both conditional fallbacks without resolving the override', async () => {
+  const source = "unknown ?? (flag ? './a' : './b')";
+  const parse = (code) => parseExpressionAt(code, 0, { ecmaVersion: 2020 });
+  await expect(evaluate(parse(source), {}, false)).resolves.toBeUndefined();
+  await expect(evaluate(parse(source))).resolves.toMatchObject({
+    ifTrue: './a',
+    else: './b',
+  });
+  await expect(
+    evaluate(parse(`(${source}) === './a'`)),
+  ).resolves.toBeUndefined();
+  await expect(
+    evaluate(parse(`new URL(${source}, 'file:///app/')`), { URL }),
+  ).resolves.toBeUndefined();
+});
