@@ -1,5 +1,6 @@
 import { isAbsolute, resolve, sep } from 'path';
 import { builtinModules } from 'module';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { Job } from './node-file-trace';
 import { getNodeMajorVersion } from './utils/node-version';
 
@@ -20,6 +21,11 @@ export default async function resolveDependency(
     specifier.startsWith('./') ||
     specifier.startsWith('../')
   ) {
+    // Relative ESM specifiers are URLs. CommonJS and absolute paths from
+    // glob matches can contain literal percent signs.
+    if (!cjsResolve && specifier.includes('%') && !isAbsolute(specifier)) {
+      specifier = fileURLToPath(new URL(specifier, pathToFileURL(parent)));
+    }
     const trailingSlash = specifier.endsWith('/');
     resolved = await resolvePath(
       resolve(parent, '..', specifier) + (trailingSlash ? sep : ''),
