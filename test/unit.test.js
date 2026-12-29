@@ -1,6 +1,7 @@
 const fs = require('fs');
 const { join, relative } = require('path');
 const { nodeFileTrace } = require('../out/node-file-trace');
+const { supportsModuleSync } = require('../out/utils/node-version');
 const gracefulFS = require('graceful-fs');
 const analyze = require('../out/analyze.js').default;
 
@@ -38,7 +39,7 @@ const skipOnMac = [
   'ffmpeg',
   'leveldown',
 ];
-const skipOnNode20AndBelow = [
+const skipWithoutModuleSync = [
   'module-sync-condition-es',
   'module-sync-condition-cjs',
   'module-sync-condition-es-default',
@@ -47,7 +48,7 @@ const skipOnNode20AndBelow = [
   'imports-module-sync-cjs',
   'self-reference-module-sync',
 ];
-const skipOnNode22AndAbove = [
+const skipWithModuleSync = [
   'module-sync-condition-es-node20',
   'module-sync-condition-cjs-node20',
 ];
@@ -97,6 +98,7 @@ afterEach(resetFileIOMocks);
 for (const { testName, isRoot } of unitTests) {
   const testSuffix = `${testName} from ${isRoot ? 'root' : 'cwd'}`;
   const nodeVersion = parseInt(process.versions.node.split('.')[0], 10);
+  const hasModuleSync = supportsModuleSync();
   if (
     process.platform === 'win32' &&
     (isRoot || skipOnWindows.includes(testName))
@@ -108,12 +110,16 @@ for (const { testName, isRoot } of unitTests) {
     console.log(`Skipping unit test on macOS: ${testSuffix}`);
     continue;
   }
-  if (nodeVersion < 22 && skipOnNode20AndBelow.includes(testName)) {
-    console.log(`Skipping unit test on Node.js 20 or below: ${testSuffix}`);
+  if (!hasModuleSync && skipWithoutModuleSync.includes(testName)) {
+    console.log(
+      `Skipping unit test on Node.js without module-sync: ${testSuffix}`,
+    );
     continue;
   }
-  if (nodeVersion >= 22 && skipOnNode22AndAbove.includes(testName)) {
-    console.log(`Skipping unit test on Node.js 22 or above: ${testSuffix}`);
+  if (hasModuleSync && skipWithModuleSync.includes(testName)) {
+    console.log(
+      `Skipping unit test on Node.js with module-sync: ${testSuffix}`,
+    );
     continue;
   }
   if (nodeVersion >= 26 && skipOnNode26AndAbove.includes(testName)) {
