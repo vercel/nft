@@ -81,6 +81,14 @@ function countWildcards(str: string) {
   return cnt;
 }
 
+function hasUnknownBranch(value: EvaluatedValue) {
+  return (
+    value &&
+    'test' in value &&
+    (value.ifTrue === UNKNOWN || value.else === UNKNOWN)
+  );
+}
+
 const visitors: Record<
   string,
   (this: State, node: Node, walk: Walk) => Promise<EvaluatedValue>
@@ -133,8 +141,9 @@ const visitors: Record<
     const op = node.operator;
 
     let l = await walk(node.left);
+    if (op !== '??' && hasUnknownBranch(l)) l = undefined;
 
-    if (!l && op !== '+') return;
+    if (!l && op !== '+' && op !== '??') return;
 
     if (op === '??' && l) {
       if ('value' in l) return l.value == null ? walk(node.right) : l;
@@ -143,12 +152,25 @@ const visitors: Record<
     }
 
     let r = await walk(node.right);
+    if (op !== '??' && hasUnknownBranch(r)) r = undefined;
 
     if (!l && !r) return;
 
     if (!l) {
+      // A known module fallback remains possible, but the runtime override is
+      // unknown. Do not fold the entire expression to the fallback.
+      if (
+        op === '??' &&
+        this.computeBranches &&
+        r &&
+        'value' in r &&
+        typeof r.value === 'string'
+      ) {
+        return { test: node, ifTrue: UNKNOWN, else: r.value };
+      }
       // UNKNOWN + 'str' -> wildcard string value
       if (
+        op === '+' &&
         this.computeBranches &&
         r &&
         'value' in r &&
@@ -174,6 +196,10 @@ const visitors: Record<
       if (!('test' in l) && op === '||' && l.value) return l;
       return;
     }
+
+    // Operations on a partially unknown conditional must not treat the
+    // UNKNOWN marker as a concrete JavaScript value.
+    if (hasUnknownBranch(l) || hasUnknownBranch(r)) return;
 
     if ('test' in l && 'value' in r) {
       const v: any = r.value;
@@ -314,6 +340,7 @@ const visitors: Record<
     const wildcards: string[] = [];
     for (let i = 0, l = node.arguments.length; i < l; i++) {
       let x = await walk(node.arguments[i]);
+      if (hasUnknownBranch(x)) x = undefined;
       if (x) {
         allWildcards = false;
         if ('value' in x && typeof x.value === 'string' && x.wildcards)
@@ -608,7 +635,7 @@ const visitors: Record<
         val.else += node.quasis[i].value.cooked;
       }
       let exprValue = await walk(node.expressions[i]);
-      if (!exprValue) {
+      if (!exprValue || hasUnknownBranch(exprValue)) {
         if (!this.computeBranches) return undefined;
         exprValue = { value: WILDCARD, wildcards: [node.expressions[i]] };
       }
@@ -659,7 +686,7 @@ const visitors: Record<
     walk: Walk,
   ) {
     const val = await walk(node.argument);
-    if (!val) return undefined;
+    if (!val || hasUnknownBranch(val)) return undefined;
     if ('value' in val && 'wildcards' in val === false) {
       if (node.operator === '+') return { value: +val.value };
       if (node.operator === '-') return { value: -val.value };

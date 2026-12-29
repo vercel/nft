@@ -7,7 +7,7 @@ export interface StaticValue {
 }
 
 export interface ConditionalValue {
-  test: string;
+  test: string | Node;
   ifTrue: any;
   else: any;
 }

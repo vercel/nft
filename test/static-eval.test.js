@@ -38,6 +38,32 @@ it('traces both module paths when one branch needs a nullish fallback', async ()
   }
 });
 
+it.each([
+  [
+    "const file = process.env.ENTRY ?? './a'; require(file);",
+    ['a.js', 'index.js'],
+  ],
+  ["require(process.env.ENTRY ?? './a');", ['a.js', 'index.js']],
+  [
+    "const file = process.env.ENTRY ?? './a'; const alias = file; require(alias);",
+    ['a.js', 'index.js'],
+  ],
+])('traces possible specifiers in %s', async (code, expected) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nft-static-eval-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'index.js'), code);
+    fs.writeFileSync(path.join(dir, 'a.js'), '');
+    const { fileList, warnings } = await nodeFileTrace(
+      [path.join(dir, 'index.js')],
+      { base: dir },
+    );
+    expect([...fileList].sort()).toEqual(expected);
+    expect([...warnings]).toEqual([]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 it.each(['??', '||'])(
   'traces a wildcard fallback stored in a conditional variable using %s',
   async (operator) => {

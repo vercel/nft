@@ -42,3 +42,18 @@ it.each([
     else: './b',
   });
 });
+
+it('retains the possible fallback without folding an unknown override', async () => {
+  const { UNKNOWN } = require('../out/utils/static-eval');
+  const ast = parseExpressionAt("unknown ?? './a'", 0, { ecmaVersion: 2020 });
+  await expect(evaluate(ast, {}, false)).resolves.toBeUndefined();
+  await expect(evaluate(ast)).resolves.toEqual({
+    test: ast,
+    ifTrue: UNKNOWN,
+    else: './a',
+  });
+  const comparison = parseExpressionAt("(unknown ?? './a') === './b'", 0, {
+    ecmaVersion: 2020,
+  });
+  await expect(evaluate(comparison)).resolves.toBeUndefined();
+});
