@@ -1,7 +1,7 @@
 import { isAbsolute, resolve, sep } from 'path';
 import { builtinModules } from 'module';
 import { Job } from './node-file-trace';
-import { getNodeMajorVersion } from './utils/node-version';
+import { supportsModuleSync } from './utils/node-version';
 
 // node resolver
 // custom implementation to emit only needed package.json files for resolver
@@ -110,7 +110,6 @@ export class NotFoundError extends Error {
 }
 
 const nodeBuiltins = new Set<string>(builtinModules);
-const nodeSupportsModuleSync = getNodeMajorVersion() >= 22;
 
 // Specifiers always use '/', while filesystem paths must use the platform
 // separator, or path comparisons against sep-joined prefixes fail on Windows.
@@ -243,13 +242,56 @@ function addExportsTargetPath(
 ): void {
   if (typeof target !== 'string' || !target.startsWith('./')) return;
 
-  const targetPath = wildcardReplacement
-    ? target.slice(1).replace(/\*/g, wildcardReplacement)
-    : target.slice(1);
+  const targetPath =
+    wildcardReplacement !== undefined
+      ? target.slice(1).replace(/\*/g, wildcardReplacement)
+      : target.slice(1);
   const path = pkgPath + toPath(targetPath);
   if (!paths.includes(path)) {
     paths.push(path);
   }
+}
+
+function addModuleSyncTargets(
+  paths: string[],
+  pkgPath: string,
+  exportsForSubpath: PackageTarget,
+  job: Job,
+  cjsResolve: boolean,
+  nodeSupportsModuleSync: boolean,
+  wildcardReplacement?: string,
+): void {
+  if (
+    typeof exportsForSubpath !== 'object' ||
+    exportsForSubpath === null ||
+    Array.isArray(exportsForSubpath) ||
+    !('module-sync' in exportsForSubpath) ||
+    !(nodeSupportsModuleSync || job.moduleSyncCatchall)
+  ) {
+    return;
+  }
+
+  const moduleSyncTarget = getExportsTarget(
+    exportsForSubpath['module-sync'],
+    job.conditions,
+    cjsResolve,
+    true,
+  );
+  addExportsTargetPath(paths, pkgPath, moduleSyncTarget, wildcardReplacement);
+
+  const fallbackCondition =
+    cjsResolve && 'require' in exportsForSubpath
+      ? 'require'
+      : !cjsResolve && 'import' in exportsForSubpath
+        ? 'import'
+        : 'default';
+  const fallbackTarget = getExportsTarget(
+    exportsForSubpath[fallbackCondition],
+    job.conditions,
+    cjsResolve,
+    false,
+  );
+  addExportsTargetPath(paths, pkgPath, fallbackTarget, wildcardReplacement);
 }
 
 async function validateAndResolvePaths(
@@ -259,15 +301,23 @@ async function validateAndResolvePaths(
   cjsResolve: boolean,
 ): Promise<string[]> {
   const validatedPaths: string[] = [];
-  for (const path of paths) {
+  for (let i = 0; i < paths.length; i++) {
+    const path = paths[i];
+    const isPrimary = i === 0;
     if (cjsResolve) {
       const resolved =
         (await resolveFile(path, parent, job)) ||
         (await resolveDir(path, parent, job));
-      if (!resolved) throw new NotFoundError(path, parent);
+      if (!resolved) {
+        if (isPrimary) throw new NotFoundError(path, parent);
+        continue;
+      }
       validatedPaths.push(resolved);
     } else {
-      if (!(await job.isFile(path))) throw new NotFoundError(path, parent);
+      if (!(await job.isFile(path))) {
+        if (isPrimary) throw new NotFoundError(path, parent);
+        continue;
+      }
       validatedPaths.push(path);
     }
   }
@@ -301,6 +351,8 @@ async function resolveExportsImports(
     matchObj = obj;
   }
 
+  const nodeSupportsModuleSync = supportsModuleSync();
+
   if (subpath in matchObj) {
     const target = getExportsTarget(
       matchObj[subpath],
@@ -312,36 +364,14 @@ async function resolveExportsImports(
       const resolvedPath = pkgPath + toPath(target.slice(1));
       const paths = [resolvedPath];
 
-      const exportsForSubpath = matchObj[subpath];
-      if (
-        typeof exportsForSubpath === 'object' &&
-        exportsForSubpath !== null &&
-        !Array.isArray(exportsForSubpath) &&
-        'module-sync' in exportsForSubpath &&
-        (nodeSupportsModuleSync || job.moduleSyncCatchall)
-      ) {
-        const moduleSyncTarget = getExportsTarget(
-          exportsForSubpath['module-sync'],
-          job.conditions,
-          cjsResolve,
-          true,
-        );
-        addExportsTargetPath(paths, pkgPath, moduleSyncTarget);
-
-        const fallbackCondition =
-          cjsResolve && 'require' in exportsForSubpath
-            ? 'require'
-            : !cjsResolve && 'import' in exportsForSubpath
-              ? 'import'
-              : 'default';
-        const fallbackTarget = getExportsTarget(
-          exportsForSubpath[fallbackCondition],
-          job.conditions,
-          cjsResolve,
-          false,
-        );
-        addExportsTargetPath(paths, pkgPath, fallbackTarget);
-      }
+      addModuleSyncTargets(
+        paths,
+        pkgPath,
+        matchObj[subpath],
+        job,
+        cjsResolve,
+        nodeSupportsModuleSync,
+      );
 
       return await validateAndResolvePaths(paths, parent, job, cjsResolve);
     } else if (isImports && typeof target === 'string') {
@@ -364,46 +394,15 @@ async function resolveExportsImports(
           pkgPath + toPath(target.slice(1).replace(/\*/g, wildcardReplacement));
         const paths = [resolvedPath];
 
-        const exportsForSubpath = matchObj[match];
-        if (
-          job.moduleSyncCatchall &&
-          typeof exportsForSubpath === 'object' &&
-          exportsForSubpath !== null &&
-          !Array.isArray(exportsForSubpath) &&
-          'module-sync' in exportsForSubpath
-        ) {
-          const moduleSyncTarget = getExportsTarget(
-            exportsForSubpath['module-sync'],
-            job.conditions,
-            cjsResolve,
-            true,
-          );
-          addExportsTargetPath(
-            paths,
-            pkgPath,
-            moduleSyncTarget,
-            wildcardReplacement,
-          );
-
-          const fallbackCondition =
-            cjsResolve && 'require' in exportsForSubpath
-              ? 'require'
-              : !cjsResolve && 'import' in exportsForSubpath
-                ? 'import'
-                : 'default';
-          const fallbackTarget = getExportsTarget(
-            exportsForSubpath[fallbackCondition],
-            job.conditions,
-            cjsResolve,
-            false,
-          );
-          addExportsTargetPath(
-            paths,
-            pkgPath,
-            fallbackTarget,
-            wildcardReplacement,
-          );
-        }
+        addModuleSyncTargets(
+          paths,
+          pkgPath,
+          matchObj[match],
+          job,
+          cjsResolve,
+          nodeSupportsModuleSync,
+          wildcardReplacement,
+        );
 
         return await validateAndResolvePaths(paths, parent, job, cjsResolve);
       }
