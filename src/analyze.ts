@@ -694,11 +694,14 @@ export default async function analyze(
       if (!computed.wildcards) add(computed.value);
       else if (computed.wildcards.length >= 1)
         emitWildcardRequire(computed.value);
-    } else {
-      if ('ifTrue' in computed && typeof computed.ifTrue === 'string')
-        add(computed.ifTrue);
-      if ('else' in computed && typeof computed.else === 'string')
-        add(computed.else);
+    } else if ('ifTrue' in computed) {
+      // Conditional branches retain the wildcard marker, but not the
+      // expression metadata that accompanies a standalone template.
+      for (const value of [computed.ifTrue, computed.else]) {
+        if (typeof value !== 'string') continue;
+        if (value.includes(WILDCARD)) emitWildcardRequire(value);
+        else add(value);
+      }
     }
   }
 
