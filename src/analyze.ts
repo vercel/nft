@@ -597,6 +597,23 @@ export default async function analyze(
     }
   }
 
+  // await import('node:path') is not a pure static expression, but a literal
+  // builtin specifier still resolves to the same namespace require() would.
+  function getStaticBuiltinImportValue(expr: Node): StaticValue | undefined {
+    const imported = expr.type === 'AwaitExpression' ? expr.argument : expr;
+    if (
+      imported.type !== 'ImportExpression' ||
+      imported.source.type !== 'Literal' ||
+      typeof imported.source.value !== 'string'
+    ) {
+      return undefined;
+    }
+    const source = imported.source.value;
+    const mod =
+      staticModules[source.startsWith('node:') ? source.slice(5) : source];
+    return mod ? { value: mod } : undefined;
+  }
+
   // statically determinable leaves are tracked, and inlined when the
   // greatest parent statically known leaf computation corresponds to an asset path
   let staticChildNode: Node | undefined;
@@ -1217,7 +1234,9 @@ export default async function analyze(
       ) {
         for (const decl of node.declarations) {
           if (!decl.init) continue;
-          const computed = await computePureStaticValue(decl.init, true);
+          const computed =
+            (await computePureStaticValue(decl.init, true)) ||
+            getStaticBuiltinImportValue(decl.init);
           if (computed) {
             // var known = ...;
             if (decl.id.type === 'Identifier') {
@@ -1258,7 +1277,9 @@ export default async function analyze(
         job.analysis.evaluatePureExpressions
       ) {
         if (!hasKnownBindingValue(node.left.name)) {
-          const computed = await computePureStaticValue(node.right, false);
+          const computed =
+            (await computePureStaticValue(node.right, false)) ||
+            getStaticBuiltinImportValue(node.right);
           if (computed && 'value' in computed) {
             // var known = ...
             if (node.left.type === 'Identifier') {
