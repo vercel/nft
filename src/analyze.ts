@@ -84,6 +84,13 @@ const staticProcess = {
     NODE_ENV: UNKNOWN,
     [UNKNOWN]: true,
   },
+  // Node returns the builtin module namespace, or undefined for unknown names.
+  // staticModules is declared below and only read when analysis runs.
+  getBuiltinModule: (id: unknown) => {
+    if (typeof id !== 'string') return undefined;
+    const name = id.startsWith('node:') ? id.slice(5) : id;
+    return staticModules[name];
+  },
   [UNKNOWN]: true,
 };
 
